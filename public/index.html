@@ -164,14 +164,23 @@ firebase deploy
             <th>currentTime</th>
             <td><span id="current_time"></span></td>
           </tr>
+             <tr>
+            <th>currentTime</th>
+            <td>
+              <input
+                id="time_slider"
+                type="range"
+                value="0"
+                max="1"
+                step="any"
+              />
+            </td>
+          </tr>
           <tr>
             <th>duration</th>
             <td><span id="duration"></span></td>
           </tr>
-          <tr>
-            <th>speed</th>
-            <td><span id="speed"></span></td>
-          </tr>
+      
           <tr>
             <th>progress</th>
             <td><span id="progress">0</span></td>
@@ -180,14 +189,7 @@ firebase deploy
             <th>paused-state</th>
             <td><span id="paused_state">true</span></td>
           </tr>
-          <tr>
-            <th>muted-state</th>
-            <td><span id="muted_state">false</span></td>
-          </tr>
-          <tr>
-            <th>volume</th>
-            <td><span id="volume">1</span></td>
-          </tr>
+
           <tr>
             <th>videoWidth/videoHeight</th>
             <td><span id="height_width">-/-</span></td>
@@ -200,18 +202,7 @@ firebase deploy
             <th>readyState</th>
             <td><span id="ready_state"></span></td>
           </tr>
-          <tr>
-            <th>currentTime</th>
-            <td>
-              <input
-                id="time_slider"
-                type="range"
-                value="0"
-                max="1"
-                step="any"
-              />
-            </td>
-          </tr>
+         
           <tr>
             <th>play</th>
             <td>
@@ -229,6 +220,19 @@ firebase deploy
             <td>
               <input id="muted" type="checkbox" />
             </td>
+          </tr>
+                      <tr>
+            <th>muted-state</th>
+            <td><span id="muted_state">false</span></td>
+          </tr>
+            
+          <tr>
+            <th>volume</th>
+            <td><span id="volume">1</span></td>
+          </tr>
+                <tr>
+            <th>speed</th>
+            <td><span id="speed"></span></td>
           </tr>
           <tr>
             <th>volume</th>
