@@ -68,6 +68,10 @@ var player = videojs("vid", {});
      "assets/group_06.mp4"
  ];
 
+pickSource();
+function pickSource(){
+    console.log("pickSource");
+}
 var temp_r = Math.floor(Math.random() * json_srcArray.length);
 var json_src = json_srcArray[temp_r];
 var vid_src = vid_srcArray[temp_r];
@@ -81,7 +85,7 @@ console.log("json src idx: " + temp_r + " json_name: " + json_src + " vid_name "
 // var vid_src = "https://stephanschulz.ca/bamba/l-001-200_047.mp4";
 var millisStart;
 
-var vidCounter = 0;
+//var vidCounter = 0;
 var jumpCounter = 0;
 
 window.new_index = 0;
@@ -221,7 +225,7 @@ var info_json = document.getElementById("json");
 
 var jsonData; // this is defined here, outside the function below so it becomes "global"
 var jsonData_length;
-
+var availableIndices = [];
 //this function gets called when the window has loaded.
 // It is something like the setup function in p5js
 
@@ -253,12 +257,17 @@ function loadJsonData() {
       //       resizeable: true
       //   });
 
+      for(var i=0; i<jsonData_length; i++){
+       availableIndices[i] = i;   
+      }
       display_jsonObj(jsonData[1]);
       // console.log("parsed json", json);
     })
     .catch(function(ex) {
       console.log("parsing failed", ex);
     });
+    
+    
 }
 function update_loop() {
   //    var time = new Date();
@@ -309,10 +318,33 @@ function jumpTo(idx) {
     document.getElementById("jumpCounter").innerHTML = jumpCounter;
 
     if (idx == -1) {
-      // var temp_r = Math.random();
-      idx = Math.random() * jsonData_length; //jsonData.length;
-      idx = parseInt(idx);
-      vidCounter = idx;
+    
+//      idx = Math.random() * jsonData_length; //jsonData.length;
+//      idx = parseInt(idx);
+
+         console.log("A availableIndices.length "+availableIndices.length);
+        var random_idx = Math.random() * availableIndices.length; //jsonData.length;
+      random_idx = parseInt(random_idx);
+ console.log("random idx "+random_idx);
+//        
+        var array_idx = availableIndices[idx];
+         console.log("array idx "+array_idx);
+        
+        availableIndices.splice(array_idx,1); //delete element via index
+
+        idx = array_idx;
+//        var result = arrayRemove(availableIndices, array_idx);
+        
+        console.log("B availableIndices.length "+availableIndices.length);
+        
+        if(availableIndices.length == 0){
+             for(var i=0; i<jsonData_length; i++){
+       availableIndices[i] = i;   
+                 
+      }
+             console.log("fill array again ");
+        }
+//      vidCounter = idx;
 
       // console.log(
       //   "jumpt to jsonData_length " +
