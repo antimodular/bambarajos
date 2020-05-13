@@ -1,4 +1,5 @@
 //--------key events
+var bShowInfo = false;
 
 document.addEventListener("keyup", function(e) {
   //uncommnet the following line so the pressed key info is printed to the console and you can see which is its code or key value if you want to add more behaviors.
@@ -36,7 +37,13 @@ document.addEventListener("keyup", function(e) {
      jumpTo(0)
 // show("audioInfo");
   } else if (e.key === "i") {
-     show("info");
+    if(bShowInfo == true){
+        hide("info");
+        bShowInfo = false;
+    }else{
+        show("info");
+        bShowInfo = true;
+    }
 // show("audioInfo");
   } else if (e.key === "w") {
     // setToWindowSize();

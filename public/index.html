@@ -1,9 +1,30 @@
+
+<!--
+Open a terminal window and navigate to or create a root directory for your web app
+firebase login
+firebase init
+firebase deploy
+-->
+
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8" />
-    <link href="https://vjs.zencdn.net/7.7.5/video-js.css" rel="stylesheet" />
+      
+          <link href="https://vjs.zencdn.net/7.7.5/video-js.css" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="style.css" />
+      
+          <!-- update the version number as needed -->
+    <script defer src="/__/firebase/7.14.3/firebase-app.js"></script>
+    <!-- include only the Firebase features as you need -->
+    <script defer src="/__/firebase/7.14.3/firebase-auth.js"></script>
+    <script defer src="/__/firebase/7.14.3/firebase-database.js"></script>
+    <script defer src="/__/firebase/7.14.3/firebase-messaging.js"></script>
+    <script defer src="/__/firebase/7.14.3/firebase-storage.js"></script>
+    <!-- initialize the SDK after all desired features are loaded -->
+    <script defer src="/__/firebase/init.js"></script>
+      
+
     <!-- If you'd like to support IE8 (for Video.js versions prior to v7) -->
     <script src="https://vjs.zencdn.net/ie8/1.1.2/videojs-ie8.min.js"></script>
     <script src="https://vjs.zencdn.net/7.7.5/video.js"></script>
@@ -18,14 +39,25 @@
     <canvas id="audio_Canvas" body-scroll-lock-ignore> </canvas>
 
     <div id="shrinkIcon">
+<!--
       <img id="shrink"
         src="https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fshrink_white.png?v=1589292058629"
       />
+-->
+         <img id="shrink"
+        src="assets/shrink_white.png"
+      />
     </div>
     <div id="expandIcon">
+<!--
       <img id="expand"
         src="https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fexpand_white.png?v=1589292062936"
       />
+-->
+        <img id="expand"
+        src="assets/expand_white.png"
+      />
+
     </div>
 
     <div id="audioInfo">

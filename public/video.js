@@ -3,7 +3,7 @@
 //change buffer amounts
 //https://github.com/videojs/videojs-contrib-hls/issues/1302
 
-var version = "v18";
+var version = "v20";
 
 var player = videojs("vid", {});
 
@@ -31,34 +31,42 @@ var player = videojs("vid", {});
 // var json_src = "l-001-200_047.json";
 // var json_srcArray = {};
 //var json_srcArray = [
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192",
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.json?v=1589302176190",
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.json?v=1589302180128"
+// // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.json?v=1589302176190",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.json?v=1589302180128",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_03.json?v=1589306913469",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_04.json?v=1589306918618",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_05.json?v=1589306926036",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.json?v=1589306932106"
 //];
 //var vid_srcArray = [
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.mp4?v=1589301371128",
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.mp4?v=1589302239633",
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.mp4?v=1589302248282"
+// // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.mp4?v=1589301371128",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.mp4?v=1589302239633",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.mp4?v=1589302248282",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_03.mp4?v=1589306972187",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_04.mp4?v=1589307007186",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_05.mp4?v=1589307020395",
+//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.mp4?v=1589307010407"
 //];
 
-var json_srcArray = [
-  "assets/group_00.json",
-  "assets/group_01.json",
-  "assets/group_02.json",
-     "assets/group_03.json",  
-    "assets/group_04.json",
-  "assets/group_05.json",
-     "assets/group_06.json"
-];
-var vid_srcArray = [
-    "assets/group_00.mp4",
-  "assets/group_01.mp4",
-  "assets/group_02.mp4", 
-    "assets/group_03.mp4",
-      "assets/group_04.mp4",
-  "assets/group_05.mp4", 
-    "assets/group_06.mp4"
-];
+ var json_srcArray = [
+//   "assets/group_00.json",
+   "assets/group_01.json",
+   "assets/group_02.json",
+      "assets/group_03.json",  
+     "assets/group_04.json",
+   "assets/group_05.json",
+      "assets/group_06.json"
+ ];
+ var vid_srcArray = [
+//     "assets/group_00.mp4",
+   "assets/group_01.mp4",
+   "assets/group_02.mp4", 
+     "assets/group_03.mp4",
+       "assets/group_04.mp4",
+   "assets/group_05.mp4", 
+     "assets/group_06.mp4"
+ ];
 
 var temp_r = Math.floor(Math.random() * json_srcArray.length);
 var json_src = json_srcArray[temp_r];
@@ -145,11 +153,11 @@ player.autoplay(true);
 // player.aspectRatio('16:9');
 player.fluid(true); //set to window size
 //player.poster(
-//  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
 //);
-player.poster(
-  "assets/poster.png"
-);
+ player.poster(
+   "assets/poster.png"
+ );
 /// player GUI controls
 //use the following functions to show or hide the controls
 player.loadingSpinner.hide();
