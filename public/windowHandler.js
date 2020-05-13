@@ -77,7 +77,7 @@ function show(target) {
 
 function hide(target) {
     console.log("hide " + target);
-    document.getElementById(target).style.display = "none";
+    document.getElementById(target).style.display = "none"; 
 }
 
 function windowResizing() {

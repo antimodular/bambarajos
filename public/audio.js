@@ -7,7 +7,7 @@
 var beatHoldFrames = 10; //30;
 
 // what amplitude level can trigger a beat?
-window.beatThreshold = 0.3; //0.28; //1.75; //0.05; //0.11;
+window.beatThreshold = 0.4; //0.28; //1.75; //0.05; //0.11;
 // window.setCounter = 0;
 
 // When we have a beat, beatCutoff will be reset to 1.1*beatThreshold, and then decay
@@ -459,17 +459,18 @@ function spectrum(stream) {
 
                 // console.log("levelHistory "+levelHistory.length + " [0] " +levelHistory[0].y);
 
-                var step_w = canvas.width / levelHistory.length;
+                var step_w = canvas.width / (levelHistory.length-1);
                 temp_x = 0;
 
-                for (let i = 1; i < levelHistory.length; i++) {
+                for (let i = 0; i < levelHistory.length; i++) {
+                   
                     //          let y = graph_y - (levelHistory[i].y * graph_scaler);
                     // let y = mapRange(levelHistory[i].y, [0, 2], [graph_y, 0]);
                     // let x = i;
                     let y = levelHistory[i].y * graph_y;
                     canvasCtx.lineTo(temp_x, graph_y - y);
                     canvasCtx.moveTo(temp_x, graph_y - y);
-                    temp_x += step_w;
+                     temp_x += step_w;
                 }
                 canvasCtx.stroke();
 
@@ -609,7 +610,7 @@ function drawCanvasText(yOffset) {
     //   yOffset + 170
     // );
     //    canvasCtx.fillText("isFullScreen " + checkFullscreenElement(), 40, yOffset + 170);
-     canvasCtx.fillText("isFullScreen " + window.isFullScreen, 40, yOffset + 170);
+//     canvasCtx.fillText("isFullScreen " + window.isFullScreen, 40, yOffset + 170);
     // canvasCtx.fillText("isTouching "+isTouching, 40, yOffset + 190);
 
     // if (deviceOrientation == 0) {

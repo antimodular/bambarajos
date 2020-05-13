@@ -40,9 +40,11 @@ document.addEventListener("keyup", function(e) {
         if(bShowInfo == true){
             hide("info");
             bShowInfo = false;
+             player.loadingSpinner.hide();
         }else{
             show("info");
             bShowInfo = true;
+             player.loadingSpinner.show();
         }
         // show("audioInfo");
     } else if (e.key === "n") {

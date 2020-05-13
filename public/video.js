@@ -113,24 +113,23 @@ function setUpNewVideo(){
     
     player.src([{ src: vid_src, type: "video/mp4" }]);
 
+//    player.preload(true);
     player.autoplay(true);
     //https://coolestguidesontheplanet.com/videodrome/videojs/
 
     // player.width(window.playerW); //80
     // player.height(window.playerH); //64
-    // player.controls.aspectRatio("16:9");
-    // player.aspectRatio('16:9');
+//   player.controls.aspectRatio("5:4");
+     player.aspectRatio('5:4');
     player.fluid(true); //set to window size
     //player.poster(
     // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
     //);
-    player.poster(
-        "assets/poster.png"
-    );
+
     /// player GUI controls
     //use the following functions to show or hide the controls
     player.loadingSpinner.hide();
-    player.playsinline(true);
+    player.playsinline(true); //avoid ios fullscreen player
     player.bigPlayButton.show();
     //player.resizeManager.show(); //https://docs.videojs.com/resizemanager
     //player.controlBar.show();
@@ -155,6 +154,10 @@ function setUpNewVideo(){
     player.controlBar.audioTrackButton.hide();
     // player.controlBar.pictureInPictureToggle.hide();
     player.controlBar.fullscreenToggle.hide();
+    
+        player.poster(
+        "assets/poster.png"
+    );
 }
 
 // var json_src =
