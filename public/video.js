@@ -49,40 +49,31 @@ var player = videojs("vid", {});
 //  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.mp4?v=1589307010407"
 //];
 
- var json_srcArray = [
-//   "assets/group_00.json",
-   "assets/group_01.json",
-   "assets/group_02.json",
-      "assets/group_03.json",  
-     "assets/group_04.json",
-   "assets/group_05.json",
-      "assets/group_06.json"
- ];
- var vid_srcArray = [
-//     "assets/group_00.mp4",
-   "assets/group_01.mp4",
-   "assets/group_02.mp4", 
-     "assets/group_03.mp4",
-       "assets/group_04.mp4",
-   "assets/group_05.mp4", 
-     "assets/group_06.mp4"
- ];
+var json_srcArray = [
+    //   "assets/group_00.json",
+    "assets/group_01.json",
+    "assets/group_02.json",
+    "assets/group_03.json",  
+    "assets/group_04.json",
+    "assets/group_05.json",
+    "assets/group_06.json"
+];
+var vid_srcArray = [
+    //     "assets/group_00.mp4",
+    "assets/group_01.mp4",
+    "assets/group_02.mp4", 
+    "assets/group_03.mp4",
+    "assets/group_04.mp4",
+    "assets/group_05.mp4", 
+    "assets/group_06.mp4"
+];
 
-pickSource();
-function pickSource(){
-    console.log("pickSource");
-}
-var temp_r = Math.floor(Math.random() * json_srcArray.length);
-var json_src = json_srcArray[temp_r];
-var vid_src = vid_srcArray[temp_r];
-console.log("json src idx: " + temp_r + " json_name: " + json_src + " vid_name "+ vid_src);
-// var json_src =
-// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192";
-// var vid_src =
-//   "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.mp4?v=1589301371128";
-// var vid_src = "l-001-200_047.mp4";
-// var vid_src = "https://cdn.glitch.com/b1e475c8-3489-4513-8664-2d0f29f610de%2Fl-001-200_047.mp4?v=1588351308938";
-// var vid_src = "https://stephanschulz.ca/bamba/l-001-200_047.mp4";
+var info_json = document.getElementById("json");
+
+var jsonData; // this is defined here, outside the function below so it becomes "global"
+var jsonData_length;
+var availableIndices = [];
+
 var millisStart;
 
 //var vidCounter = 0;
@@ -103,6 +94,76 @@ var loopDirection = 1;
 // var bShowInfo = false; //true;
 
 var playSpeed = 1; //0.5;
+
+
+var json_src;
+var vid_src;
+setUpNewVideo();
+
+
+function setUpNewVideo(){
+    console.log("pickSource");
+
+    var temp_r = Math.floor(Math.random() * json_srcArray.length);
+    json_src = json_srcArray[temp_r];
+    vid_src = vid_srcArray[temp_r];
+    console.log("json src idx: " + temp_r + " json_name: " + json_src + " vid_name "+ vid_src);
+
+    loadJsonData();
+    
+    player.src([{ src: vid_src, type: "video/mp4" }]);
+
+    player.autoplay(true);
+    //https://coolestguidesontheplanet.com/videodrome/videojs/
+
+    // player.width(window.playerW); //80
+    // player.height(window.playerH); //64
+    // player.controls.aspectRatio("16:9");
+    // player.aspectRatio('16:9');
+    player.fluid(true); //set to window size
+    //player.poster(
+    // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
+    //);
+    player.poster(
+        "assets/poster.png"
+    );
+    /// player GUI controls
+    //use the following functions to show or hide the controls
+    player.loadingSpinner.hide();
+    player.playsinline(true);
+    player.bigPlayButton.show();
+    //player.resizeManager.show(); //https://docs.videojs.com/resizemanager
+    //player.controlBar.show();
+
+    //player.bigPlayButton.hide();
+    player.controlBar.hide();
+
+    player.controlBar.playToggle.hide();
+    player.controlBar.volumePanel.hide();
+    player.controlBar.currentTimeDisplay.hide();
+    player.controlBar.timeDivider.hide();
+    player.controlBar.durationDisplay.hide();
+    player.controlBar.progressControl.hide();
+    player.controlBar.liveDisplay.hide();
+    player.controlBar.seekToLive.hide();
+    player.controlBar.remainingTimeDisplay.hide();
+    player.controlBar.customControlSpacer.hide();
+    player.controlBar.playbackRateMenuButton.hide();
+    player.controlBar.chaptersButton.hide();
+    player.controlBar.descriptionsButton.hide();
+    player.controlBar.subsCapsButton.hide();
+    player.controlBar.audioTrackButton.hide();
+    // player.controlBar.pictureInPictureToggle.hide();
+    player.controlBar.fullscreenToggle.hide();
+}
+
+// var json_src =
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192";
+// var vid_src =
+//   "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.mp4?v=1589301371128";
+// var vid_src = "l-001-200_047.mp4";
+// var vid_src = "https://cdn.glitch.com/b1e475c8-3489-4513-8664-2d0f29f610de%2Fl-001-200_047.mp4?v=1588351308938";
+// var vid_src = "https://stephanschulz.ca/bamba/l-001-200_047.mp4";
 
 //player.src([{src:'//vjs.zencdn.net/v/oceans.mp4',type:'video/mp4'},
 //            {src:'//vjs.zencdn.net/v/oceans.webm',type:'video/webm'},
@@ -132,7 +193,7 @@ var playSpeed = 1; //0.5;
 //       console.log("blob failed", ex);
 //     });
 
-player.src([{ src: vid_src, type: "video/mp4" }]);
+//player.src([{ src: vid_src, type: "video/mp4" }]);
 
 //var URL = window.URL || window.webkitURL;
 //var src_url = URL.createObjectURL(vid_src);
@@ -148,48 +209,48 @@ player.src([{ src: vid_src, type: "video/mp4" }]);
 
 // player.poster("https://stephanschulz.ca/bamba/l-001-20min_h264.png");
 
-player.autoplay(true);
-//https://coolestguidesontheplanet.com/videodrome/videojs/
-
-// player.width(window.playerW); //80
-// player.height(window.playerH); //64
-// player.controls.aspectRatio("16:9");
-// player.aspectRatio('16:9');
-player.fluid(true); //set to window size
-//player.poster(
-// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
-//);
- player.poster(
-   "assets/poster.png"
- );
-/// player GUI controls
-//use the following functions to show or hide the controls
-player.loadingSpinner.hide();
-player.playsinline(true);
-player.bigPlayButton.show();
-//player.resizeManager.show(); //https://docs.videojs.com/resizemanager
-//player.controlBar.show();
-
-//player.bigPlayButton.hide();
-player.controlBar.hide();
-
-player.controlBar.playToggle.hide();
-player.controlBar.volumePanel.hide();
-player.controlBar.currentTimeDisplay.hide();
-player.controlBar.timeDivider.hide();
-player.controlBar.durationDisplay.hide();
-player.controlBar.progressControl.hide();
-player.controlBar.liveDisplay.hide();
-player.controlBar.seekToLive.hide();
-player.controlBar.remainingTimeDisplay.hide();
-player.controlBar.customControlSpacer.hide();
-player.controlBar.playbackRateMenuButton.hide();
-player.controlBar.chaptersButton.hide();
-player.controlBar.descriptionsButton.hide();
-player.controlBar.subsCapsButton.hide();
-player.controlBar.audioTrackButton.hide();
-// player.controlBar.pictureInPictureToggle.hide();
-player.controlBar.fullscreenToggle.hide();
+//player.autoplay(true);
+////https://coolestguidesontheplanet.com/videodrome/videojs/
+//
+//// player.width(window.playerW); //80
+//// player.height(window.playerH); //64
+//// player.controls.aspectRatio("16:9");
+//// player.aspectRatio('16:9');
+//player.fluid(true); //set to window size
+////player.poster(
+//// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
+////);
+// player.poster(
+//   "assets/poster.png"
+// );
+///// player GUI controls
+////use the following functions to show or hide the controls
+//player.loadingSpinner.hide();
+//player.playsinline(true);
+//player.bigPlayButton.show();
+////player.resizeManager.show(); //https://docs.videojs.com/resizemanager
+////player.controlBar.show();
+//
+////player.bigPlayButton.hide();
+//player.controlBar.hide();
+//
+//player.controlBar.playToggle.hide();
+//player.controlBar.volumePanel.hide();
+//player.controlBar.currentTimeDisplay.hide();
+//player.controlBar.timeDivider.hide();
+//player.controlBar.durationDisplay.hide();
+//player.controlBar.progressControl.hide();
+//player.controlBar.liveDisplay.hide();
+//player.controlBar.seekToLive.hide();
+//player.controlBar.remainingTimeDisplay.hide();
+//player.controlBar.customControlSpacer.hide();
+//player.controlBar.playbackRateMenuButton.hide();
+//player.controlBar.chaptersButton.hide();
+//player.controlBar.descriptionsButton.hide();
+//player.controlBar.subsCapsButton.hide();
+//player.controlBar.audioTrackButton.hide();
+//// player.controlBar.pictureInPictureToggle.hide();
+//player.controlBar.fullscreenToggle.hide();
 
 // use the following to show specific elements of the COntrolBar
 //player.controlBar.playToggle.show();
@@ -221,11 +282,7 @@ player.controlBar.fullscreenToggle.hide();
 //negative playback http://jsfiddle.net/uvLgbqoa/
 //https://stackoverflow.com/questions/18053261/play-a-video-in-reverse-using-html5-video-element/24587893
 
-var info_json = document.getElementById("json");
 
-var jsonData; // this is defined here, outside the function below so it becomes "global"
-var jsonData_length;
-var availableIndices = [];
 //this function gets called when the window has loaded.
 // It is something like the setup function in p5js
 
@@ -237,156 +294,158 @@ var availableIndices = [];
 //    info_json.innerHTML = jsonData.text();
 
 function loadJsonData() {
-  console.log("fetch(json_src)");
-  fetch(json_src)
+    console.log("fetch(json_src)");
+    fetch(json_src)
     //    fetch('vData2.json')
-    .then(function(response) {
-      return response.json();
+        .then(function(response) {
+        return response.json();
     })
-    .then(function(json) {
-      jsonData = json;
-      // var myJson = JSON.stringify(json);
-      // var idx = 20;
-      jsonData_length = jsonData.length;
-      console.log("fetch json with length " + jsonData_length);
+        .then(function(json) {
+        jsonData = json;
+        // var myJson = JSON.stringify(json);
+        // var idx = 20;
+        jsonData_length = jsonData.length;
+        console.log("fetch json with length " + jsonData_length);
 
-      // var arr = [];
-      // arr.push({
-      //       key: oFullResponse.results[i].label,
-      //       sortable: true,
-      //       resizeable: true
-      //   });
+        // var arr = [];
+        // arr.push({
+        //       key: oFullResponse.results[i].label,
+        //       sortable: true,
+        //       resizeable: true
+        //   });
 
-      for(var i=0; i<jsonData_length; i++){
-       availableIndices[i] = i;   
-      }
-      display_jsonObj(jsonData[1]);
-      // console.log("parsed json", json);
+        for(var i=0; i<jsonData_length; i++){
+            availableIndices[i] = i;   
+        }
+        display_jsonObj(jsonData[1]);
+        // console.log("parsed json", json);
     })
-    .catch(function(ex) {
-      console.log("parsing failed", ex);
+        .catch(function(ex) {
+        console.log("parsing failed", ex);
     });
-    
-    
+
+
 }
 function update_loop() {
-  //    var time = new Date();
-  var millisSince = Date.now();
-  var millisDiff = millisSince - millisStart;
-  //    var millis = time.getMilliseconds();
-  document.getElementById("fps").innerHTML = millisDiff;
-  //    console.log (time);
+    //    var time = new Date();
+    var millisSince = Date.now();
+    var millisDiff = millisSince - millisStart;
+    //    var millis = time.getMilliseconds();
+    document.getElementById("fps").innerHTML = millisDiff;
+    //    console.log (time);
 }
 
 window.setInterval(update_loop, 33); //33 ms = 30 fps 1000/30
 
 function display_jsonObj(oneObj) {
-  document.getElementById("chapter_name").innerHTML = oneObj.name;
-document.getElementById("chapter_index").innerHTML = window.new_index;
+    document.getElementById("chapter_name").innerHTML = oneObj.name;
+    document.getElementById("chapter_index").innerHTML = window.new_index;
 
-  document.getElementById("chapter_duration").innerHTML = new_duration;
-  document.getElementById("chapter_startTime").innerHTML = new_startTime;
-  document.getElementById("chapter_endTime").innerHTML = new_endTime; //temp_v.toFixed(2);
-  document.getElementById("chapter_eye_contact").innerHTML = new_eye_contact;
+    document.getElementById("chapter_duration").innerHTML = new_duration;
+    document.getElementById("chapter_startTime").innerHTML = new_startTime;
+    document.getElementById("chapter_endTime").innerHTML = new_endTime; //temp_v.toFixed(2);
+    document.getElementById("chapter_eye_contact").innerHTML = new_eye_contact;
 
-  time_slider.value = player.currentTime() / player.duration();
+    time_slider.value = player.currentTime() / player.duration();
 
-  //     document.getElementById("j_duration").innerHTML = oneObj.duration;
-  //    document.getElementById("j_durationVid").innerHTML = oneObj.duration_vid;
-  // document.getElementById("j_extro_end").innerHTML = oneObj.extro_end;
-  // document.getElementById("j_extro_start").innerHTML = oneObj.extro_start;
-  // document.getElementById("j_eye_contact_end").innerHTML = oneObj.eye_contact_end;
-  // document.getElementById("j_eye_contact_start").innerHTML = oneObj.eye_contact_start;
-  // document.getElementById("j_intro_end").innerHTML = oneObj.intro_end;
-  // document.getElementById("j_intro_start").innerHTML = oneObj.intro_start;
-  //    document.getElementById("j_timecode").innerHTML = oneObj.timecode;
-  //     document.getElementById("j_timecodeVid").innerHTML = oneObj.timecode_vid;
-  //document.getElementById("j_name").innerHTML = oneObj.name;
+    //     document.getElementById("j_duration").innerHTML = oneObj.duration;
+    //    document.getElementById("j_durationVid").innerHTML = oneObj.duration_vid;
+    // document.getElementById("j_extro_end").innerHTML = oneObj.extro_end;
+    // document.getElementById("j_extro_start").innerHTML = oneObj.extro_start;
+    // document.getElementById("j_eye_contact_end").innerHTML = oneObj.eye_contact_end;
+    // document.getElementById("j_eye_contact_start").innerHTML = oneObj.eye_contact_start;
+    // document.getElementById("j_intro_end").innerHTML = oneObj.intro_end;
+    // document.getElementById("j_intro_start").innerHTML = oneObj.intro_start;
+    //    document.getElementById("j_timecode").innerHTML = oneObj.timecode;
+    //     document.getElementById("j_timecodeVid").innerHTML = oneObj.timecode_vid;
+    //document.getElementById("j_name").innerHTML = oneObj.name;
 }
 
 //jumpTo function
 function jumpTo(idx) {
-  //it seems to take a bit of time before json file is loaded
-  //either add wait time or check json.length
-  // if (performance.now() > 5000) {
-  if (jsonData_length > idx) {
-    rewinding = false;
+    //it seems to take a bit of time before json file is loaded
+    //either add wait time or check json.length
+    // if (performance.now() > 5000) {
+    if (jsonData_length > idx) {
+        rewinding = false;
 
-    player.play();
-    player.playbackRate(playSpeed);
-    jumpCounter++;
-    document.getElementById("jumpCounter").innerHTML = jumpCounter;
+        player.play();
+        player.playbackRate(playSpeed);
+        jumpCounter++;
+        document.getElementById("jumpCounter").innerHTML = jumpCounter;
 
-    if (idx == -1) {
-    
-//      idx = Math.random() * jsonData_length; //jsonData.length;
-//      idx = parseInt(idx);
+        if (idx == -1) {
 
-         console.log("A availableIndices.length "+availableIndices.length);
-        var random_idx = Math.random() * availableIndices.length; //jsonData.length;
-      random_idx = parseInt(random_idx);
- console.log("random idx "+random_idx);
-//        
-        var array_idx = availableIndices[idx];
-         console.log("array idx "+array_idx);
-        
-        availableIndices.splice(array_idx,1); //delete element via index
+            //      idx = Math.random() * jsonData_length; //jsonData.length;
+            //      idx = parseInt(idx);
 
-        idx = array_idx;
-//        var result = arrayRemove(availableIndices, array_idx);
-        
-        console.log("B availableIndices.length "+availableIndices.length);
-        
-        if(availableIndices.length == 0){
-             for(var i=0; i<jsonData_length; i++){
-       availableIndices[i] = i;   
-                 
-      }
-             console.log("fill array again ");
+            console.log("A availableIndices.length "+availableIndices.length);
+            var random_idx = Math.random() * availableIndices.length; //jsonData.length;
+            random_idx = parseInt(random_idx);
+            console.log("random idx "+random_idx);
+            //        
+            var array_idx = availableIndices[random_idx];
+            console.log("array idx "+array_idx);
+
+            availableIndices.splice(array_idx,1); //delete element via index
+
+            idx = array_idx;
+            //        var result = arrayRemove(availableIndices, array_idx);
+
+            console.log("B availableIndices.length "+availableIndices.length);
+
+            if(availableIndices.length <= 0){
+//                for(var i=0; i<jsonData_length; i++){
+//                    availableIndices[i] = i;   
+//
+//                }
+//                console.log("fill array again ");
+                     console.log("array is emoty. get new source ");
+                setUpNewVideo();
+            }
+            //      vidCounter = idx;
+
+            // console.log(
+            //   "jumpt to jsonData_length " +
+            //     jsonData_length +
+            //     " idx " +
+            //     idx
+            // );
         }
-//      vidCounter = idx;
 
-      // console.log(
-      //   "jumpt to jsonData_length " +
-      //     jsonData_length +
-      //     " idx " +
-      //     idx
-      // );
+        console.log("jumpt to idx:" + idx);
+
+        // new_startTime = Math.random()*200;
+        new_startTime = Math.round(jsonData[idx].timecode_vid * 1e6) / 1e6;
+        // new_duration = 2 + Math.random() * 5;
+        new_duration = Math.round(jsonData[idx].duration_vid * 1e6) / 1e6;
+        new_endTime = new_startTime + new_duration; //jsonData[idx].duration_vid;
+        new_index = idx;
+        loopDirection = 1;
+        // Math.round(someNumber * 1e2) / 1e2
+
+        console.log(
+            "name: " +
+            jsonData[idx].name +
+            " , start " +
+            new_startTime +
+            " , end " +
+            new_endTime
+        );
+
+        display_jsonObj(jsonData[idx]);
+
+        new_eye_contact = Math.round(jsonData[idx].eye_contact_start * 1e6) / 1e6; //jsonData[idx].eye_contact_start;
+
+        var temp_time = new_startTime + new_eye_contact + startOffsetTime;
+        player.currentTime(temp_time);
+        // player.play();
+        console.log("new time: " + temp_time);
+    } else {
+        //for some reason the json fetch() is not always ready or executed when we get to this jumpTo function
+        console.log("NOT jsonData_length > idx: " + jsonData_length + " > " + idx);
+        loadJsonData();
     }
-
-    console.log("jumpt to idx:" + idx);
-
-    // new_startTime = Math.random()*200;
-    new_startTime = Math.round(jsonData[idx].timecode_vid * 1e6) / 1e6;
-    // new_duration = 2 + Math.random() * 5;
-    new_duration = Math.round(jsonData[idx].duration_vid * 1e6) / 1e6;
-    new_endTime = new_startTime + new_duration; //jsonData[idx].duration_vid;
-new_index = idx;
-    loopDirection = 1;
-    // Math.round(someNumber * 1e2) / 1e2
-
-    console.log(
-      "name: " +
-        jsonData[idx].name +
-        " , start " +
-        new_startTime +
-        " , end " +
-        new_endTime
-    );
-
-    display_jsonObj(jsonData[idx]);
-
-    new_eye_contact = Math.round(jsonData[idx].eye_contact_start * 1e6) / 1e6; //jsonData[idx].eye_contact_start;
-
-    var temp_time = new_startTime + new_eye_contact + startOffsetTime;
-    player.currentTime(temp_time);
-    // player.play();
-    console.log("new time: " + temp_time);
-  } else {
-    //for some reason the json fetch() is not always ready or executed when we get to this jumpTo function
-    console.log("NOT jsonData_length > idx: " + jsonData_length + " > " + idx);
-    loadJsonData();
-  }
 }
 
 //get the elements defined in the HTML file using their id so we can change these programatically
@@ -403,7 +462,7 @@ var info_network_state = document.getElementById("network_state");
 var info_ready_state = document.getElementById("ready_state");
 
 var info_mouse_clicked_position = document.getElementById(
-  "mouse_clicked_position"
+    "mouse_clicked_position"
 );
 var info_mouse_position = document.getElementById("mouse_position");
 var info_mouse_pressed = document.getElementById("mouse_pressed");
@@ -418,13 +477,13 @@ var time_slider = document.getElementById("time_slider");
 var info_speed = document.getElementById("speed");
 
 function update_info_height_width() {
-  info_height_width.innerHTML =
-    player.currentWidth() + " x " + player.currentWidth();
+    info_height_width.innerHTML =
+        player.currentWidth() + " x " + player.currentWidth();
 }
 
 function update_info_duration() {
-  var temp_dur = player.duration();
-  info_duration.innerHTML = temp_dur;
+    var temp_dur = player.duration();
+    info_duration.innerHTML = temp_dur;
 }
 
 var rewind_startSystemTime;
@@ -433,73 +492,73 @@ var rewindSpeed;
 var rewinding = false;
 
 function setup_rewind(_speed) {
-  console.log("setup_rewind speed " + _speed);
-  rewinding = true;
-  rewindSpeed = _speed;
-  info_speed.innerHTML = _speed;
-  rewind_startSystemTime = new Date().getTime();
-  rewind_startVideoTime = player.currentTime();
+    console.log("setup_rewind speed " + _speed);
+    rewinding = true;
+    rewindSpeed = _speed;
+    info_speed.innerHTML = _speed;
+    rewind_startSystemTime = new Date().getTime();
+    rewind_startVideoTime = player.currentTime();
 
-  player.pause();
+    player.pause();
 }
 
 //-------------UPDATE LOOP-----------
 // we use this to avoid an infinite loop between the time_updated function and the timeslider change
 var ignore_time_slider_change = false;
 function time_updated() {
-  if (loopDirection == 1) {
-    if (player.currentTime() >= new_endTime - endOffsetTime) {
-      //            player.pause();
-      //            player.currentTime(new_startTime + startOffsetTime);
-      setup_rewind(playSpeed);
-      //            rewinding = true;
-      loopDirection = -1;
+    if (loopDirection == 1) {
+        if (player.currentTime() >= new_endTime - endOffsetTime) {
+            //            player.pause();
+            //            player.currentTime(new_startTime + startOffsetTime);
+            setup_rewind(playSpeed);
+            //            rewinding = true;
+            loopDirection = -1;
+        }
+    } else {
+        var elapsed = new Date().getTime() - rewind_startSystemTime;
+        var temp_s = (elapsed * rewindSpeed) / 1000.0;
+        var rewind_time = Math.max(rewind_startVideoTime - temp_s, 0);
+
+        player.currentTime(rewind_time);
+
+        if (player.currentTime() <= new_startTime + startOffsetTime) {
+            player.play();
+            //            player.currentTime(new_startTime + startOffsetTime);
+            rewinding = false;
+            loopDirection = 1;
+            info_speed.innerHTML = 1;
+        }
     }
-  } else {
-    var elapsed = new Date().getTime() - rewind_startSystemTime;
-    var temp_s = (elapsed * rewindSpeed) / 1000.0;
-    var rewind_time = Math.max(rewind_startVideoTime - temp_s, 0);
 
-    player.currentTime(rewind_time);
+    //function (in_min, in_max, out_min, out_max)
+    //    let temp_time = player.currentTime();
+    //        temp_time.map(new_startTime,new_endTime,0,100);
+    var map_time =
+        (player.currentTime() - new_startTime) / (new_endTime - new_startTime);
+    // console.log(
+    //   "map_time " +
+    //     map_time +
+    //     " new_startTime " +
+    //     new_startTime +
+    //     " new_endTime " +
+    //     new_endTime +
+    //     " currentTime " +
+    //     player.currentTime()
+    // );
+    document.getElementById("chapter_slider").value = map_time;
 
-    if (player.currentTime() <= new_startTime + startOffsetTime) {
-      player.play();
-      //            player.currentTime(new_startTime + startOffsetTime);
-      rewinding = false;
-      loopDirection = 1;
-      info_speed.innerHTML = 1;
+    info_current_time.innerHTML = player.currentTime();
+
+    if (ignore_time_slider_change == false) {
+        time_slider.value = player.currentTime() / player.duration();
     }
-  }
-
-  //function (in_min, in_max, out_min, out_max)
-  //    let temp_time = player.currentTime();
-  //        temp_time.map(new_startTime,new_endTime,0,100);
-  var map_time =
-    (player.currentTime() - new_startTime) / (new_endTime - new_startTime);
-  // console.log(
-  //   "map_time " +
-  //     map_time +
-  //     " new_startTime " +
-  //     new_startTime +
-  //     " new_endTime " +
-  //     new_endTime +
-  //     " currentTime " +
-  //     player.currentTime()
-  // );
-  document.getElementById("chapter_slider").value = map_time;
-
-  info_current_time.innerHTML = player.currentTime();
-
-  if (ignore_time_slider_change == false) {
-    time_slider.value = player.currentTime() / player.duration();
-  }
-  // you can check in this function the json file to determine what to do.
+    // you can check in this function the json file to determine what to do.
 }
 
 function time_slider_changed() {
-  ignore_time_slider_change = true;
-  player.currentTime(time_slider.valueAsNumber * player.duration());
-  ignore_time_slider_change = false;
+    ignore_time_slider_change = true;
+    player.currentTime(time_slider.valueAsNumber * player.duration());
+    ignore_time_slider_change = false;
 }
 
 // we can register to an event passing an already defined function
@@ -514,38 +573,38 @@ time_slider.oninput = time_slider_changed;
 time_slider.onchange = time_slider_changed;
 
 player.on("play", function(
-  e // this is a listener function.
+          e // this is a listener function.
 ) {
-  info_paused_state.innerHTML = "false";
+    info_paused_state.innerHTML = "false";
 });
 
 player.on("pause", function(e) {
-  info_paused_state.innerHTML = "true";
+    info_paused_state.innerHTML = "true";
 });
 
 player.on("loadeddata", function(e) {
-  info_video_name.innerHTML = player.currentSrc();
-  update_info_height_width();
-  update_info_duration();
+    info_video_name.innerHTML = player.currentSrc();
+    update_info_height_width();
+    update_info_duration();
 
-  // player.play();
-  jumpTo(-1);
+    // player.play();
+    jumpTo(-1);
 });
 
 player.on("resize", update_info_height_width);
 player.on("durationchange", update_info_duration);
 
 player.on("progress", function(e) {
-  var temp_buf = player.bufferedPercent();
-  info_progress.innerHTML = temp_buf;
+    var temp_buf = player.bufferedPercent();
+    info_progress.innerHTML = temp_buf;
 });
 
 //https://docs.videojs.com/player#event:playerresize
 player.on("playerresize", function(e) {
-  updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
 });
 player.on("loadstart", function(e) {
-  updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
 });
 //player.on('ready', function(e)
 //{
@@ -564,17 +623,17 @@ player.on("loadstart", function(e) {
 //});
 
 play_btn.onclick = function(e) {
-  player.play();
+    player.play();
 };
 pause_btn.onclick = function(e) {
-  player.pause();
+    player.pause();
 };
 muted_btn.onclick = function(e) {
-  player.muted(muted_btn.checked);
+    player.muted(muted_btn.checked);
 };
 
 function volume_slider_changed() {
-  player.volume(volume_slider.valueAsNumber);
+    player.volume(volume_slider.valueAsNumber);
 }
 
 //the correct event to use is oninput, although InternetExplorer does not recognize it, while it only recognizes onchange
