@@ -283,7 +283,8 @@ function spectrum(stream) {
 
         // canvas.width = 400; //window.player.width; //window.innerWidth / 4 - 20;
         // canvas.height = 320; //window.player.height; //window.innerHeight / 4 - 20;
-        canvas.width = player.currentWidth(); //window.playerW; //window.innerWidth / 4 - 20;
+        canvas.width = player.width; //window.playerW; //window.innerWidth / 4 - 20;
+        canvas.height = player.height;
 
         // canvas.height = canvas.width * (4/5);
         //  canvas.width = player.width(); //window.innerWidth / 4 - 20;
@@ -306,10 +307,10 @@ function spectrum(stream) {
                     document.documentElement.clientHeight ||
                     document.body.clientHeight;
 
-                graph_y = canvas.height - (canvas.height - player.currentHeight()) / 3; // (canvas.height / 3) * 4; // * 3;
+                graph_y = canvas.height - (canvas.height - player.height) / 3; // (canvas.height / 3) * 4; // * 3;
                 text_y = player.currentHeight();
             } else {
-                canvas.height = player.currentHeight(); //window.playerH; //window.innerHeight / 4 - 20;
+                canvas.height = player.height; //window.playerH; //window.innerHeight / 4 - 20;
                 graph_y = canvas.height / 2; // * 3;
                 text_y = 0;
             }

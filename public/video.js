@@ -5,7 +5,8 @@
 
 var version = "v22";
 
-var player = videojs("vid", {});
+//var player = videojs("vid", {});
+var player = document.getElementById("vid");
 
 //https://stackoverflow.com/questions/3437786/get-the-size-of-the-screen-current-web-page-and-browser-window
 // var screenWidth =
@@ -110,17 +111,58 @@ function setUpNewVideo(){
     console.log("json src idx: " + temp_r + " json_name: " + json_src + " vid_name "+ vid_src);
 
     loadJsonData();
+
+//    //http://dinbror.dk/blog/how-to-preload-entire-html5-video-before-play-solved/
+//    var req = new XMLHttpRequest();
+//    req.open('GET', vid_src, true);
+//    req.responseType = 'blob';
+//
+//    req.onload = function() {
+//        // Onload is triggered even on 404
+//        // so we need to check the status code
+//        if (this.status === 200) {
+//            var videoBlob = this.response;
+//            var vid = URL.createObjectURL(videoBlob); // IE10+
+//            console.log("Video is now downloaded "+ vid);
+//            // and we can set it as source on the video element
+//            player.src = vid;
+//        }
+//    }
+//    req.onerror = function() {
+//        // Error
+//    }
+//
+//    req.send();
+
+    //    player.play();
+
+     player.src = vid_src;
     
+     var w = document.documentElement.clientWidth;
+    var h = document.documentElement.clientHeight;
+    
+    player.width = w;
+    player.height = w * 4/5;
+    
+//    document.getElementById("myVideo").poster = "/images/w3schoolscomlogo.png";
+    player.poster = "assets/poster.png";
+    //  // update the tech's poster
+//  this.techCall('setPoster', src);
+    
+    //https://stackoverflow.com/questions/14161516/html5-video-completely-hide-controls
+    player.controls = false;
+   
+    /*
     player.src([{ src: vid_src, type: "video/mp4" }]);
 
-//    player.preload(true);
+    //    player.preload(true);
     player.autoplay(true);
     //https://coolestguidesontheplanet.com/videodrome/videojs/
 
     // player.width(window.playerW); //80
     // player.height(window.playerH); //64
-//   player.controls.aspectRatio("5:4");
-     player.aspectRatio('5:4'); //fluid will scale video, but setting ratio here helps with correct poster size
+    //   player.controls.aspectRatio("5:4");
+    player.aspectRatio('5:4'); //fluid will scale video, but setting ratio here helps with correct poster size
     player.fluid(true); //set to window size
     //player.poster(
     // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
@@ -154,10 +196,11 @@ function setUpNewVideo(){
     player.controlBar.audioTrackButton.hide();
     // player.controlBar.pictureInPictureToggle.hide();
     player.controlBar.fullscreenToggle.hide();
-    
-        player.poster(
+
+    player.poster(
         "assets/poster.png"
     );
+    */
 }
 
 // var json_src =
@@ -349,7 +392,7 @@ function display_jsonObj(oneObj) {
     document.getElementById("chapter_endTime").innerHTML = new_endTime; //temp_v.toFixed(2);
     document.getElementById("chapter_eye_contact").innerHTML = new_eye_contact;
 
-    time_slider.value = player.currentTime() / player.duration();
+    time_slider.value = player.currentTime / player.duration;
 
     //     document.getElementById("j_duration").innerHTML = oneObj.duration;
     //    document.getElementById("j_durationVid").innerHTML = oneObj.duration_vid;
@@ -373,7 +416,7 @@ function jumpTo(idx) {
         rewinding = false;
 
         player.play();
-        player.playbackRate(playSpeed);
+        player.playbackRate = playSpeed;
         jumpCounter++;
         document.getElementById("jumpCounter").innerHTML = jumpCounter;
 
@@ -398,12 +441,12 @@ function jumpTo(idx) {
             console.log("B availableIndices.length "+availableIndices.length);
 
             if(availableIndices.length <= 0){
-//                for(var i=0; i<jsonData_length; i++){
-//                    availableIndices[i] = i;   
-//
-//                }
-//                console.log("fill array again ");
-                     console.log("array is emoty. get new source ");
+                //                for(var i=0; i<jsonData_length; i++){
+                //                    availableIndices[i] = i;   
+                //
+                //                }
+                //                console.log("fill array again ");
+                console.log("array is emoty. get new source ");
                 setUpNewVideo();
             }
             //      vidCounter = idx;
@@ -441,7 +484,7 @@ function jumpTo(idx) {
         new_eye_contact = Math.round(jsonData[idx].eye_contact_start * 1e6) / 1e6; //jsonData[idx].eye_contact_start;
 
         var temp_time = new_startTime + new_eye_contact + startOffsetTime;
-        player.currentTime(temp_time);
+        player.currentTime = temp_time;
         // player.play();
         console.log("new time: " + temp_time);
     } else {
@@ -480,12 +523,13 @@ var time_slider = document.getElementById("time_slider");
 var info_speed = document.getElementById("speed");
 
 function update_info_height_width() {
-    info_height_width.innerHTML =
-        player.currentWidth() + " x " + player.currentWidth();
+    //    info_height_width.innerHTML =
+    //        player.currentWidth() + " x " + player.currentWidth();
+    info_height_width.innerHTML =  player.width + " x " + player.height; //currentWidth();
 }
 
 function update_info_duration() {
-    var temp_dur = player.duration();
+    var temp_dur = player.duration;
     info_duration.innerHTML = temp_dur;
 }
 
@@ -500,7 +544,7 @@ function setup_rewind(_speed) {
     rewindSpeed = _speed;
     info_speed.innerHTML = _speed;
     rewind_startSystemTime = new Date().getTime();
-    rewind_startVideoTime = player.currentTime();
+    rewind_startVideoTime = player.currentTime;
 
     player.pause();
 }
@@ -510,7 +554,7 @@ function setup_rewind(_speed) {
 var ignore_time_slider_change = false;
 function time_updated() {
     if (loopDirection == 1) {
-        if (player.currentTime() >= new_endTime - endOffsetTime) {
+        if (player.currentTime >= new_endTime - endOffsetTime) {
             //            player.pause();
             //            player.currentTime(new_startTime + startOffsetTime);
             setup_rewind(playSpeed);
@@ -522,9 +566,9 @@ function time_updated() {
         var temp_s = (elapsed * rewindSpeed) / 1000.0;
         var rewind_time = Math.max(rewind_startVideoTime - temp_s, 0);
 
-        player.currentTime(rewind_time);
+        player.currentTime = rewind_time ;
 
-        if (player.currentTime() <= new_startTime + startOffsetTime) {
+        if (player.currentTime <= new_startTime + startOffsetTime) {
             player.play();
             //            player.currentTime(new_startTime + startOffsetTime);
             rewinding = false;
@@ -537,7 +581,7 @@ function time_updated() {
     //    let temp_time = player.currentTime();
     //        temp_time.map(new_startTime,new_endTime,0,100);
     var map_time =
-        (player.currentTime() - new_startTime) / (new_endTime - new_startTime);
+        (player.currentTime - new_startTime) / (new_endTime - new_startTime);
     // console.log(
     //   "map_time " +
     //     map_time +
@@ -550,65 +594,83 @@ function time_updated() {
     // );
     document.getElementById("chapter_slider").value = map_time;
 
-    info_current_time.innerHTML = player.currentTime();
+    info_current_time.innerHTML = player.currentTime;
 
     if (ignore_time_slider_change == false) {
-        time_slider.value = player.currentTime() / player.duration();
+        time_slider.value = player.currentTime / player.duration;
     }
     // you can check in this function the json file to determine what to do.
 }
 
 function time_slider_changed() {
     ignore_time_slider_change = true;
-    player.currentTime(time_slider.valueAsNumber * player.duration());
+    player.currentTime = (time_slider.valueAsNumber * player.duration);
     ignore_time_slider_change = false;
 }
+
+//https://www.w3schools.com/tags/ref_av_dom.asp
 
 // we can register to an event passing an already defined function
 // or passing an anonymous function
 // player.on is an event
 //https://docs.videojs.com/module-events.html
 //https://docs.videojs.com/tutorial-event-target.html
-player.on("timeupdate", time_updated);
+//player.on("timeupdate", time_updated);
+player.ontimeupdate = function() {time_updated()};
 
 //the correct event to use is oninput, although InternetExplorer does not recognize it, while it only recognizes onchange
 time_slider.oninput = time_slider_changed;
 time_slider.onchange = time_slider_changed;
 
-player.on("play", function(
-          e // this is a listener function.
-) {
-    info_paused_state.innerHTML = "false";
-});
 
-player.on("pause", function(e) {
+player.onplay = function(e) { info_paused_state.innerHTML = "false";};
+
+player.onpause = function(e) {
     info_paused_state.innerHTML = "true";
-});
+};
 
-player.on("loadeddata", function(e) {
-    info_video_name.innerHTML = player.currentSrc();
+player.onloadeddata = function(e) {
+    info_video_name.innerHTML = player.src;
     update_info_height_width();
     update_info_duration();
 
     // player.play();
     jumpTo(-1);
-});
+};
 
-player.on("resize", update_info_height_width);
-player.on("durationchange", update_info_duration);
+//player.on("resize", update_info_height_width);
+player.ondurationchange = function() {update_info_duration()};
 
-player.on("progress", function(e) {
-    var temp_buf = player.bufferedPercent();
-    info_progress.innerHTML = temp_buf;
-});
+player.onprogress = function() {
+    console.log("Start: " + vid.buffered.start(0)
+                + " End: " + vid.buffered.end(0));
+   
+    
+     var range = 0;
+    var bf = this.buffered;
+    var time = this.currentTime;
+
+    while(!(bf.start(range) <= time && time <= bf.end(range))) {
+        range += 1;
+    }
+    var loadStartPercentage = bf.start(range) / this.duration;
+    var loadEndPercentage = bf.end(range) / this.duration;
+    var loadPercentage = loadEndPercentage - loadStartPercentage;
+    
+//         var temp_buf = player.bufferedPercent();
+        info_progress.innerHTML = loadPercentage;
+};
 
 //https://docs.videojs.com/player#event:playerresize
-player.on("playerresize", function(e) {
-    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
-});
-player.on("loadstart", function(e) {
-    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
-});
+//player.on("playerresize", function(e) {
+//    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+//});
+player.onloadstart = function() {
+    //    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+    updateCanvasSize(window.player.width, window.player.height);
+};
+
+
 //player.on('ready', function(e)
 //{
 //    console.log(e);

@@ -22,13 +22,7 @@ document.addEventListener("keyup", function(e) {
         if(temp_idx < 120){
             jumpTo(temp_idx)
         }
-        //     player.currentTime((player.currentTime() + 3) % player.duration());
     } else if (e.code === "ArrowLeft") {
-        // let t = player.currentTime() - 3;
-        // if (t < 0) {
-        //   t += player.duration();
-        // }
-        // player.currentTime(t);
         var temp_idx = window.new_index - 1;
         if(temp_idx >= 0){
             jumpTo(temp_idx)
@@ -40,11 +34,13 @@ document.addEventListener("keyup", function(e) {
         if(bShowInfo == true){
             hide("info");
             bShowInfo = false;
-             player.loadingSpinner.hide();
+//             player.loadingSpinner.hide();
+              player.controls = false;
         }else{
             show("info");
             bShowInfo = true;
-             player.loadingSpinner.show();
+//             player.loadingSpinner.show();
+              player.controls = true;
         }
         // show("audioInfo");
     } else if (e.key === "n") {

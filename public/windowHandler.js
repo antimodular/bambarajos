@@ -94,7 +94,11 @@ function windowResizing() {
     //         window.playerW = screenWidth; //window.screen.width;
     //   window.playerH = screenHeight; //window.screen.height;
 checkFullScreenElement();
-    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+//    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+    window.player.width = w;
+     window.player.height = w * 4/5;
+//    window.player.height = h;
+    updateCanvasSize(window.player.width, window.player.height);
 
     // updateCanvasSize(window.playerW, window.playerH);
     // updateCanvasSize(window.playerW, window.playerW*(4/5));
