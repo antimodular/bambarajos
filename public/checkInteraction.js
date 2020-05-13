@@ -4,7 +4,7 @@ var bShowInfo = false;
 document.addEventListener("keyup", function(e) {
     //uncommnet the following line so the pressed key info is printed to the console and you can see which is its code or key value if you want to add more behaviors.
     console.log("key event " + e);
-
+ console.log("window.isFullScreen "+window.isFullScreen);
     if (e.code === "Space") {
         if (player.paused()) {
             player.play();
@@ -49,8 +49,11 @@ document.addEventListener("keyup", function(e) {
         setUpNewVideo();
     } else if (e.key === "f") {
         // player.requestFullscreen();
-        // toggleFullScreen();
-        setFullScreen(!document.fullscreen);
+         toggleFullScreen();
+//        console.log("key f window.isFullScreen "+window.isFullScreen);
+//       if(window.isFullScreen == true) setFullScreen(false);
+//        else setFullScreen(true);
+        
     } else if (e.key === "[") {
         window.orientationMillis = Date.now();
         setFullScreen(true);

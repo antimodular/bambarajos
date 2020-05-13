@@ -161,10 +161,10 @@ function spectrum(stream) {
         canvas.addEventListener("mousedown", function(e) {
             if (e.x > canvas.width - 100 && e.y < 100) {
                 console.log("click in corner");
-//                if(checkFullscreenElement() == null) setFullScreen(true);
-//                else setFullScreen(false);
-
-                setFullScreen(!checkFullscreenElement());
+                //                if(checkFullscreenElement() == null) setFullScreen(true);
+                //                else setFullScreen(false);
+                setFullScreen(!window.isFullScreen);
+                //                setFullScreen(!checkFullscreenElement());
             }else{
                 window.canvas_mousePressed = true;
                 info_mouse_pressed.innerHTML = "pressed: " + window.canvas_mousePressed;
@@ -500,7 +500,8 @@ function spectrum(stream) {
                 canvasCtx.stroke();
 
                 if (window.deviceIsMobile == false) {
-                    if (checkFullscreenElement() == false) {
+//                    if (checkFullscreenElement() == false) {
+                    if (window.isFullScreen == false) {
                         document.getElementById("expandIcon").style.opacity = mainAlpha;
                         document.getElementById("shrinkIcon").style.opacity = 0;
                     } else {
@@ -607,7 +608,8 @@ function drawCanvasText(yOffset) {
     //   40,
     //   yOffset + 170
     // );
-//    canvasCtx.fillText("isFullscreen " + checkFullscreenElement(), 40, yOffset + 170);
+    //    canvasCtx.fillText("isFullScreen " + checkFullscreenElement(), 40, yOffset + 170);
+     canvasCtx.fillText("isFullScreen " + window.isFullScreen, 40, yOffset + 170);
     // canvasCtx.fillText("isTouching "+isTouching, 40, yOffset + 190);
 
     // if (deviceOrientation == 0) {

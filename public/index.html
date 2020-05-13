@@ -60,9 +60,12 @@ firebase deploy
 
     </div>
 
-    <div id="audioInfo">
+    <div id="loadText">Bambarajos is loading ... </div>
+          
+          
+    <div id="audioInfo" style="display:none">
       <!--       <audio id="audio" controls width="160" height="120" autoplay> -->
-      <audio id="audio" controls width="160" height="120"></audio><br />
+      <audio id="audio" controls width="160" height="120" ></audio><br />
       <label><input type="checkbox" id="echo" />echoCancellation</label>
       <label><input type="checkbox" id="noise" />noiseSuppression</label>
       <label><input type="checkbox" id="gain" />autoGainControl</label>
@@ -70,8 +73,8 @@ firebase deploy
       <!--       <div class="audio_Canvas"></div> -->
     </div>
 
-    <div id="info">
-      <!--       <div id="version">...</div> -->
+    <div id="info" style="display:none">
+
       <div id="version">...</div>
       <div id="keys">
         arrow keys = flip chapter, key [0] = chapter 0, key [i] = info, key [f] =

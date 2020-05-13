@@ -16,9 +16,17 @@ body {
   color: white;
 }
 body {
-  background-color: black;
+  background-color: rgb(20, 20, 20);
 }
 
+#loadText{
+ display: block;
+    text-align: center;
+/*    justify-content: center;*/
+/*    text-align: center;*/
+    margin: auto;
+/*  width: 50%;*/
+}
 /* https://www.w3schools.com/html/html_images_background.asp */
 /* body { */
 

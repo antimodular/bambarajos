@@ -1,4 +1,4 @@
-// window.isFullScreen = false;
+window.isFullScreen = false;
 window.deviceIsMobile = false;
 
 hide("info");
@@ -15,7 +15,7 @@ window.onload = function(e) {
 
     hide("info");
     hide("audioInfo");
-
+hide("loadText");
     // bShowInfo = false;
     // hide("info");
     //    hide("audioInfo");
@@ -57,7 +57,7 @@ window.onload = function(e) {
 //   }
 // });
 
-document.addEventListener("resize", displayWindowSize);
+window.addEventListener("resize", windowResizing);
 // window.addEventListener("fullscreenchange", screenChange);
 // document.addEventListener("fullscreenchange", function (event) {
 //   console.log("fullscreenchange");
@@ -80,7 +80,7 @@ function hide(target) {
     document.getElementById(target).style.display = "none";
 }
 
-function displayWindowSize() {
+function windowResizing() {
     // Get width and height of the window excluding scrollbars
     var w = document.documentElement.clientWidth;
     var h = document.documentElement.clientHeight;
@@ -88,12 +88,12 @@ function displayWindowSize() {
     // // Display result inside a div element
     // document.getElementById("result").innerHTML =
     //   "Width: " + w + ", " + "Height: " + h;
-    // console.log("Width: " + w + ", " + "Height: " + h);
+//     console.log("Width: " + w + ", " + "Height: " + h);
     //   screenWidth = w;
     //     screenHeight =  h;
     //         window.playerW = screenWidth; //window.screen.width;
     //   window.playerH = screenHeight; //window.screen.height;
-
+checkFullScreenElement();
     updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
 
     // updateCanvasSize(window.playerW, window.playerH);
@@ -169,6 +169,11 @@ function displayWindowSize() {
 //   updateCanvasSize(window.player.currentWidth, window.player.currentHeight);
 // }
 
+function toggleFullScreen(){
+            console.log("toggleFullscreen window.isFullScreen "+window.isFullScreen);
+       if(window.isFullScreen == true) setFullScreen(false);
+        else setFullScreen(true);
+}
 function setFullScreen(full) {
     console.log("setFullScreen() " + full);
 
@@ -192,7 +197,8 @@ function setFullScreen(full) {
     if (full == true) {
         // setFullWindow(true);
         // window.isFullScreen = true;
-
+//window.isFullscreen = true;
+//        console.log("TRUE window.isFullScreen "+window.isFullScreen);
         // hide("info");
         // hide("audioInfo");
 
@@ -221,6 +227,8 @@ function setFullScreen(full) {
         //any other function calls should happen before requestFullScreen.call
         requestFullScreen.call(docEl);
     } else {
+//        window.isFullscreen = false;
+//        console.log("FALSE window.isFullScreen "+window.isFullScreen);
         // setFullWindow(false);
         // window.isFullScreen = false;
         // show("info");
@@ -402,25 +410,28 @@ function setFullScreen(full) {
 
 // }
 
-function checkFullscreenElement() { 
+function checkFullScreenElement() { 
     
-    console.log( 
-        /* Standard syntax */ 
-        document.fullscreenElement || 
+//    console.log( 
+//        /* Standard syntax */ 
+//        document.fullscreenElement || 
+//
+//        /* Chrome, Safari and Opera syntax */ 
+//        document.webkitFullscreenElement || 
+//
+//        /* Firefox syntax */ 
+//        document.mozFullScreenElement || 
+//
+//        /* IE/Edge syntax */ 
+//        document.msFullscreenElement 
+//    ) 
 
-        /* Chrome, Safari and Opera syntax */ 
-        document.webkitFullscreenElement || 
-
-        /* Firefox syntax */ 
-        document.mozFullScreenElement || 
-
-        /* IE/Edge syntax */ 
-        document.msFullscreenElement 
-    ) 
-    
     if( (document.fullscreenElement ||  document.webkitFullscreenElement ||  document.mozFullScreenElement ||  document.msFullscreenElement) == null){
-     return false;   
+     window.isFullScreen = false;   
     }else{
-     return true;   
+     window.isFullScreen = true;   
     }
+    
+    console.log("checkFullscreenElement "+window.isFullScreen);
+    return window.isFullScreen;
 } 
