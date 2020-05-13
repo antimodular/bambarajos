@@ -1,0 +1,188 @@
+/* .container {
+  position: absolute;
+} */
+
+/* .body { margin:0px; }
+
+.hidden {
+  visibility: collapse;
+} */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: white;
+}
+body {
+  background-color: black;
+}
+
+/* https://www.w3schools.com/html/html_images_background.asp */
+/* body { */
+
+/*   background-image: url('https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2FMutek_MO_1386.jpg?v=1589225578596'); */
+/*       background-image: url('https://www.w3schools.com/html/img_girl.jpg'); */
+/*  background-repeat: no-repeat; */
+/*   background-attachment: fixed;  */
+/*   background-size: 100% 100%; */
+/*     } */
+
+/* .centerVertically {
+    position: relative;
+} */
+/* .topBar{
+   position: relative;
+} */
+/* overlay text or graphic on tp video
+https://jsfiddle.net/stephanschulz/3pnkh9t4/2/ */
+/*  doing the below to have canvas on top of video*/
+/* . dot for div class= */
+.videoDiv {
+  /*   position: relative;
+  margin-top: 0px; */
+  /*   min-height: 100%;
+    min-width: 100%;
+    height: auto;
+    width: auto; */
+  /*   height: auto;
+    width: auto; */
+  /*   player.fluid() can't handle inline-block */
+  /*    display: inline-block;  */
+  /*       width: 100%;
+     height: 1000vh; */
+  /*     position: relative; */
+
+  /*    position: absolute;
+  left: 0;
+  top: 50%; */
+  /*    left: 1em;
+  top: 1em; */
+  /*    margin-top: 100px; */
+  /*      -webkit-box-align:center;
+    -webkit-box-pack:center;
+    display:-webkit-box; */
+}
+
+/* video{
+  -moz-transform:rotate(90deg);
+  -webkit-transform:rotate(90deg);
+  -o-transform:rotate(90deg);
+  -ms-transform:rotate(90deg);
+  transform:rotate(90deg);
+} */
+/* https://github.com/videojs/video.js/issues/5245 */
+/* .video-js,
+.vjs-playlist {
+  position: relative;
+  min-width: 300px;
+  min-height: 150px;
+  height: 0;
+} */
+
+/* # for div id=  */
+#audio_Canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /*    top: 50%;
+    transform: translateY(-50%); */
+  /*   height: auto;
+  width: auto; */
+  z-index: 10;
+  /*   opacity: 1; //0.5; */
+}
+
+#shrinkIcon {
+  /*    visibility: hidden; */
+  opacity: 0;
+  /*   position: absolute; */
+  /*   left: 0%;
+  top: 0;
+   */
+}
+#shrinkIcon img {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  width: 3%;
+  height: auto;
+}
+#expandIcon {
+  /*   visibility: hidden; */
+  opacity: 0;
+  /*   position: absolute; */
+  /*   left: 0%;
+  top: 0;
+   */
+}
+#expandIcon img {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  width: 3%;
+  height: auto;
+}
+
+/* @media (max-width:629px) {
+  img#optionalstuff {
+    display: none;
+  }
+}
+ */
+/* .version2{
+/*   position: absolute; */
+/*     left: 0px; */
+/*     top: 0px; */
+/*     margin: 10px; */
+/*     padding: 5px 5px; */
+/*     font-size: 20px; */
+/*     font-family: Helvetica; */
+/*     color: #FFF; */
+/*     background-color: rgba(50, 50, 50, 0.3); */
+/*    opacity: 0.5; */
+/* } */
+
+/* #videoDiv:before {
+    position: absolute;
+    content:"test";
+    height: 100px;
+    width: 100px;
+    border-radius: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background-color: purple;
+} */
+
+/* .container {
+  position: absolute;
+  margin-top: -10px;
+  background-color: green;
+} */
+
+/* @media screen and (orientation: landscape) {
+  body {
+    width: 100vh;
+    height: 100vw;
+    transform-origin: 0 0;
+  }
+}
+body.rotation-90 {
+  transform: rotate(90deg) translateY(-100%);
+}
+body.rotation90 {
+  transform: rotate(-90deg) translateX(-100%);
+} */
+
+/* https://stackoverflow.com/questions/5298467/prevent-orientation-change-in-ios-safari */
+/* .orientleft #shell {
+    -webkit-transform: rotate(-90deg);
+    -webkit-transform-origin:160px 160px;
+}
+
+.orientright #shell {
+    -webkit-transform: rotate(90deg);
+    -webkit-transform-origin:230px 230px;
+}  */

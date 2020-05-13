@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://vjs.zencdn.net/7.7.5/video-js.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <!-- If you'd like to support IE8 (for Video.js versions prior to v7) -->
+    <script src="https://vjs.zencdn.net/ie8/1.1.2/videojs-ie8.min.js"></script>
+    <script src="https://vjs.zencdn.net/7.7.5/video.js"></script>
+    <script src="lib/bodyScrollLock/bodyScrollLock.js"></script>
+
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+  </head>
+
+  <body>
+    <video-js id="vid" controls preload="auto"> </video-js>
+
+    <canvas id="audio_Canvas" body-scroll-lock-ignore> </canvas>
+
+    <div id="shrinkIcon">
+      <img id="shrink"
+        src="https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fshrink_white.png?v=1589292058629"
+      />
+    </div>
+    <div id="expandIcon">
+      <img id="expand"
+        src="https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fexpand_white.png?v=1589292062936"
+      />
+    </div>
+
+    <div id="audioInfo">
+      <!--       <audio id="audio" controls width="160" height="120" autoplay> -->
+      <audio id="audio" controls width="160" height="120"></audio><br />
+      <label><input type="checkbox" id="echo" />echoCancellation</label>
+      <label><input type="checkbox" id="noise" />noiseSuppression</label>
+      <label><input type="checkbox" id="gain" />autoGainControl</label>
+      <label><input type="checkbox" id="mutedMic" />mute</label>
+      <!--       <div class="audio_Canvas"></div> -->
+    </div>
+
+    <div id="info">
+      <!--       <div id="version">...</div> -->
+      <div id="version">...</div>
+      <div id="keys">
+        arrow keys = flip chapter, key [0] = chapter 0, key [i] = info, key [f] =
+        fullscreen
+      </div>
+
+      <div id="fps">...</div>
+      <div id="jumpCounter">...</div>
+      <!--    if i remove the word controls then no control bar will be visible-->
+      <!--    The following table is copied pasted form the the project you sent me. It simply creates the elements that are then addressed and filled form the javascript code-->
+
+      <table>
+        <thead>
+          <th>property</th>
+          <th>video chapter</th>
+        </thead>
+        <tbody>
+          <tr>
+            <th>name</th>
+            <td><span id="chapter_name"></span></td>
+          </tr>
+        <tr>
+            <th>index</th>
+            <td><span id="chapter_index"></span></td>
+          </tr>
+          <tr>
+            <th>startTime</th>
+            <td><span id="chapter_startTime"></span></td>
+          </tr>
+
+          <tr>
+            <th>endTime</th>
+            <td><span id="chapter_endTime"></span></td>
+          </tr>
+
+          <tr>
+            <th>duration</th>
+            <td><span id="chapter_duration"></span></td>
+          </tr>
+
+          <tr>
+            <th>eye_contact</th>
+            <td><span id="chapter_eye_contact"></span></td>
+          </tr>
+
+          <tr>
+            <th>time</th>
+            <td>
+              <input
+                id="chapter_slider"
+                type="range"
+                value="0"
+                max="1"
+                step="any"
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div><br /></div>
+
+      <table>
+        <thead>
+          <th>property</th>
+          <th>video file</th>
+        </thead>
+        <tbody>
+          <tr>
+            <th>mouse position</th>
+            <td><span id="mouse_position"></span></td>
+          </tr>
+          <tr>
+            <th>mouse clicked position</th>
+            <td><span id="mouse_clicked_position"></span></td>
+          </tr>
+          <tr>
+            <th>mouse pressed</th>
+            <td><span id="mouse_pressed"></span></td>
+          </tr>
+          <tr>
+            <th>touch state</th>
+            <td><span id="touch_state"></span></td>
+          </tr>
+          <tr>
+            <th>video_name</th>
+            <td><span id="video_name"></span></td>
+          </tr>
+          <tr>
+            <th>currentTime</th>
+            <td><span id="current_time"></span></td>
+          </tr>
+          <tr>
+            <th>duration</th>
+            <td><span id="duration"></span></td>
+          </tr>
+          <tr>
+            <th>speed</th>
+            <td><span id="speed"></span></td>
+          </tr>
+          <tr>
+            <th>progress</th>
+            <td><span id="progress">0</span></td>
+          </tr>
+          <tr>
+            <th>paused-state</th>
+            <td><span id="paused_state">true</span></td>
+          </tr>
+          <tr>
+            <th>muted-state</th>
+            <td><span id="muted_state">false</span></td>
+          </tr>
+          <tr>
+            <th>volume</th>
+            <td><span id="volume">1</span></td>
+          </tr>
+          <tr>
+            <th>videoWidth/videoHeight</th>
+            <td><span id="height_width">-/-</span></td>
+          </tr>
+          <tr>
+            <th>networkState</th>
+            <td><span id="network_state"></span></td>
+          </tr>
+          <tr>
+            <th>readyState</th>
+            <td><span id="ready_state"></span></td>
+          </tr>
+          <tr>
+            <th>currentTime</th>
+            <td>
+              <input
+                id="time_slider"
+                type="range"
+                value="0"
+                max="1"
+                step="any"
+              />
+            </td>
+          </tr>
+          <tr>
+            <th>play</th>
+            <td>
+              <input id="play" value="play" type="button" />
+            </td>
+          </tr>
+          <tr>
+            <th>pause</th>
+            <td>
+              <input id="pause" value="pause" type="button" />
+            </td>
+          </tr>
+          <tr>
+            <th>muted</th>
+            <td>
+              <input id="muted" type="checkbox" />
+            </td>
+          </tr>
+          <tr>
+            <th>volume</th>
+            <td>
+              <input
+                id="volume_slider"
+                type="range"
+                value="1"
+                max="1"
+                step="0.01"
+              />
+            </td>
+          </tr>
+
+          <!--
+            <tr>
+                <th>json file content</th>
+                <td><span id="json"></span></td>
+            </tr>
+-->
+        </tbody>
+      </table>
+
+      <div><br /></div>
+
+      <!--
+       <div id="j_name">...</div>
+     <div id="j_timecode">...</div>
+      <div id="j_timecodeVid">...</div>
+    <div id="j_duration">...</div>
+    <div id="j_durationVid">...</div>
+    <div id="j_extro_end">...</div>
+    <div id="j_extro_start">...</div>
+    <div id="j_eye_contact_end">...</div>
+    <div id="j_eye_contact_start">...</div>
+     <div id="j_intro_end">...</div>
+     <div id="j_intro_start">...</div>
+-->
+
+      <p id="error"></p>
+    </div>
+
+    <!--    <div myJson></div>-->
+
+      <!-- The core Firebase JS SDK is always required and must be listed first -->
+<script src="/__/firebase/7.14.3/firebase-app.js"></script>
+
+<!-- TODO: Add SDKs for Firebase products that you want to use
+     https://firebase.google.com/docs/web/setup#available-libraries -->
+<script src="/__/firebase/7.14.3/firebase-analytics.js"></script>
+
+<!-- Initialize Firebase -->
+<script src="/__/firebase/init.js"></script>
+      
+          <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        // // The Firebase SDK is initialized and available here!
+        //
+        // firebase.auth().onAuthStateChanged(user => { });
+        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
+        // firebase.messaging().requestPermission().then(() => { });
+        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
+        //
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
+        try {
+          let app = firebase.app();
+          let features = ['auth', 'database', 'messaging', 'storage'].filter(feature => typeof app[feature] === 'function');
+          document.getElementById('load').innerHTML = `Firebase SDK loaded with ${features.join(', ')}`;
+        } catch (e) {
+          console.error(e);
+          document.getElementById('load').innerHTML = 'Error loading the Firebase SDK, check the console.';
+        }
+      });
+    </script>
+      
+    <script src="windowHandler.js"></script>
+    <script src="helper.js"></script>
+    <script src="video.js"></script>
+    <script src="audio.js"></script>
+    <script src="checkInteraction.js"></script>
+  </body>
+</html>
