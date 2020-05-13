@@ -120,7 +120,7 @@ function setUpNewVideo(){
     // player.width(window.playerW); //80
     // player.height(window.playerH); //64
 //   player.controls.aspectRatio("5:4");
-     player.aspectRatio('5:4');
+     player.aspectRatio('5:4'); //fluid will scale video, but setting ratio here helps with correct poster size
     player.fluid(true); //set to window size
     //player.poster(
     // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fposter.png?v=1589294040845"
