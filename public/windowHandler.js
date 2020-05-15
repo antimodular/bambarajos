@@ -11,8 +11,8 @@ window.onload = function(e) {
     millisStart = Date.now();
     window.orientationMillis = Date.now();
 
-    loadJsonData();
-
+//    loadJsonData(vid_src);
+setUpNewVideo();
     hide("info");
     hide("audioInfo");
 hide("loadText");

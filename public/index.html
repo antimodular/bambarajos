@@ -11,7 +11,7 @@ firebase deploy
   <head>
     <meta charset="utf-8" />
       
-          <link href="https://vjs.zencdn.net/7.7.5/video-js.css" rel="stylesheet" />
+<!--          <link href="https://vjs.zencdn.net/7.7.5/video-js.css" rel="stylesheet" />-->
     <link rel="stylesheet" type="text/css" href="style.css" />
       
           <!-- update the version number as needed -->
@@ -25,16 +25,19 @@ firebase deploy
     <script defer src="/__/firebase/init.js"></script>
       
 
-    <!-- If you'd like to support IE8 (for Video.js versions prior to v7) -->
+<!--
+     If you'd like to support IE8 (for Video.js versions prior to v7) 
     <script src="https://vjs.zencdn.net/ie8/1.1.2/videojs-ie8.min.js"></script>
     <script src="https://vjs.zencdn.net/7.7.5/video.js"></script>
+-->
     <script src="lib/bodyScrollLock/bodyScrollLock.js"></script>
+
 
     <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
   </head>
 
   <body>
-    <video-js id="vid" controls preload="auto"> </video-js>
+    <video id="vid" controls preload="auto"> </video>
 
     <canvas id="audio_Canvas" body-scroll-lock-ignore> </canvas>
 
@@ -162,6 +165,10 @@ firebase deploy
           <tr>
             <th>video_name</th>
             <td><span id="video_name"></span></td>
+          </tr>
+                <tr>
+            <th>json_name</th>
+            <td><span id="json_name"></span></td>
           </tr>
           <tr>
             <th>currentTime</th>
