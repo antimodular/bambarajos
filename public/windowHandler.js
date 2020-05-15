@@ -11,11 +11,11 @@ window.onload = function(e) {
     millisStart = Date.now();
     window.orientationMillis = Date.now();
 
-//    loadJsonData(vid_src);
-setUpNewVideo(true);
+    //    loadJsonData(vid_src);
+    setUpNewVideo(true);
     hide("info");
     hide("audioInfo");
-hide("loadText");
+    hide("loadText");
     // bShowInfo = false;
     // hide("info");
     //    hide("audioInfo");
@@ -82,22 +82,33 @@ function hide(target) {
 
 function windowResizing() {
     // Get width and height of the window excluding scrollbars
-    var w = document.documentElement.clientWidth;
-    var h = document.documentElement.clientHeight;
+    //    var w = document.documentElement.clientWidth;
+    //    var h = document.documentElement.clientHeight;
+
+    var w =
+        window.innerWidth ||
+        document.documentElement.clientWidth ||
+        document.body.clientWidth;
+
+    var h =
+        window.innerHeight ||
+        document.documentElement.clientHeight ||
+        document.body.clientHeight;
+
 
     // // Display result inside a div element
     // document.getElementById("result").innerHTML =
     //   "Width: " + w + ", " + "Height: " + h;
-//     console.log("Width: " + w + ", " + "Height: " + h);
+    //     console.log("Width: " + w + ", " + "Height: " + h);
     //   screenWidth = w;
     //     screenHeight =  h;
     //         window.playerW = screenWidth; //window.screen.width;
     //   window.playerH = screenHeight; //window.screen.height;
-checkFullScreenElement();
-//    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
+    checkFullScreenElement();
+    //    updateCanvasSize(window.player.currentWidth(), window.player.currentHeight());
     window.player.width = w;
-     window.player.height = w * 4/5;
-//    window.player.height = h;
+    window.player.height = w * 4/5;
+    //    window.player.height = h;
     updateCanvasSize(window.player.width, window.player.height);
 
     // updateCanvasSize(window.playerW, window.playerH);
@@ -174,9 +185,9 @@ checkFullScreenElement();
 // }
 
 function toggleFullScreen(){
-            console.log("toggleFullscreen window.isFullScreen "+window.isFullScreen);
-       if(window.isFullScreen == true) setFullScreen(false);
-        else setFullScreen(true);
+    console.log("toggleFullscreen window.isFullScreen "+window.isFullScreen);
+    if(window.isFullScreen == true) setFullScreen(false);
+    else setFullScreen(true);
 }
 function setFullScreen(full) {
     console.log("setFullScreen() " + full);
@@ -201,8 +212,8 @@ function setFullScreen(full) {
     if (full == true) {
         // setFullWindow(true);
         // window.isFullScreen = true;
-//window.isFullscreen = true;
-//        console.log("TRUE window.isFullScreen "+window.isFullScreen);
+        //window.isFullscreen = true;
+        //        console.log("TRUE window.isFullScreen "+window.isFullScreen);
         // hide("info");
         // hide("audioInfo");
 
@@ -231,8 +242,8 @@ function setFullScreen(full) {
         //any other function calls should happen before requestFullScreen.call
         requestFullScreen.call(docEl);
     } else {
-//        window.isFullscreen = false;
-//        console.log("FALSE window.isFullScreen "+window.isFullScreen);
+        //        window.isFullscreen = false;
+        //        console.log("FALSE window.isFullScreen "+window.isFullScreen);
         // setFullWindow(false);
         // window.isFullScreen = false;
         // show("info");
@@ -415,27 +426,27 @@ function setFullScreen(full) {
 // }
 
 function checkFullScreenElement() { 
-    
-//    console.log( 
-//        /* Standard syntax */ 
-//        document.fullscreenElement || 
-//
-//        /* Chrome, Safari and Opera syntax */ 
-//        document.webkitFullscreenElement || 
-//
-//        /* Firefox syntax */ 
-//        document.mozFullScreenElement || 
-//
-//        /* IE/Edge syntax */ 
-//        document.msFullscreenElement 
-//    ) 
+
+    //    console.log( 
+    //        /* Standard syntax */ 
+    //        document.fullscreenElement || 
+    //
+    //        /* Chrome, Safari and Opera syntax */ 
+    //        document.webkitFullscreenElement || 
+    //
+    //        /* Firefox syntax */ 
+    //        document.mozFullScreenElement || 
+    //
+    //        /* IE/Edge syntax */ 
+    //        document.msFullscreenElement 
+    //    ) 
 
     if( (document.fullscreenElement ||  document.webkitFullscreenElement ||  document.mozFullScreenElement ||  document.msFullscreenElement) == null){
-     window.isFullScreen = false;   
+        window.isFullScreen = false;   
     }else{
-     window.isFullScreen = true;   
+        window.isFullScreen = true;   
     }
-    
+
     console.log("checkFullscreenElement "+window.isFullScreen);
     return window.isFullScreen;
 } 

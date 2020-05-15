@@ -28,7 +28,7 @@ var vol_smoothing = 0.5;
 let levelHistory = [];
 var millisStart;
 
-var canvas;
+window.canvas;
 var canvasCtx;
 
 var graph_y = 0;
@@ -108,8 +108,8 @@ async function apply(c) {
 // var audioCtx = new AudioContext();
 
 function updateCanvasSize(w, h) {
-    canvas.width = w; //window.innerWidth / 4 - 20;
-    canvas.height = h;
+    window.canvas.width = w; //window.innerWidth / 4 - 20;
+    window.canvas.height = h;
 }
 
 window.canvas_mousePressed = false;
@@ -124,8 +124,12 @@ var lastTouchMillis;
 // var mapped_y = 0;
 var touchMoveY = 0;
 var slideAlpha = 1;
-var deviceOrientation = 0;
+window.deviceOrientation = 0;
 var old_deviceOrientation = -1;
+
+var randomColorR = Math.random() * 255;
+var randomColorG = Math.random() * 255;
+var randomColorB = Math.random() * 255;
 
 function spectrum(stream) {
     // var audioCtx = new AudioContext();
@@ -154,12 +158,12 @@ function spectrum(stream) {
         // source.connect(analyser);
         // var canvas = document.createElement("canvas");
         // var canvas = document.getElementsByClassName('audio_Canvas');
-        canvas = document.getElementById("audio_Canvas");
-        canvasCtx = canvas.getContext("2d");
+        window.canvas = document.getElementById("audio_Canvas");
+        canvasCtx = window.canvas.getContext("2d");
 
         // register for the mouse events of the document
         canvas.addEventListener("mousedown", function(e) {
-            if (e.x > canvas.width - 100 && e.y < 100) {
+            if (e.x > window.canvas.width - 100 && e.y < 100) {
                 console.log("click in corner");
                 //                if(checkFullscreenElement() == null) setFullScreen(true);
                 //                else setFullScreen(false);
@@ -173,12 +177,12 @@ function spectrum(stream) {
             lastTouchMillis = Date.now();
         });
 
-        canvas.addEventListener("mouseup", function(e) {
+        window.canvas.addEventListener("mouseup", function(e) {
             window.canvas_mousePressed = false;
             info_mouse_pressed.innerHTML = "pressed: " + window.canvas_mousePressed;
         });
 
-        canvas.addEventListener("mousemove", function(e) {
+        window.canvas.addEventListener("mousemove", function(e) {
             //  window.mouseChangeX = e.x - window.mouseMoveX;
             //   window.mouseChangeY = e.y - window.mouseMoveY;
             window.canvas_mouseMoveX = e.x;
@@ -194,7 +198,7 @@ function spectrum(stream) {
 
         var text_y = 0;
 
-        canvas.addEventListener(
+        window.canvas.addEventListener(
             "touchstart",
             function(event) {
                 // dismiss after-touches
@@ -279,12 +283,12 @@ function spectrum(stream) {
             isTouching = false;
         }
 
-        deviceOrientation = window.orientation;
+        window.deviceOrientation = window.orientation;
 
         // canvas.width = 400; //window.player.width; //window.innerWidth / 4 - 20;
         // canvas.height = 320; //window.player.height; //window.innerHeight / 4 - 20;
-        canvas.width = player.width; //window.playerW; //window.innerWidth / 4 - 20;
-        canvas.height = player.height;
+        window.canvas.width = window.player.width; //window.playerW; //window.innerWidth / 4 - 20;
+        window.canvas.height = window.player.height;
 
         // canvas.height = canvas.width * (4/5);
         //  canvas.width = player.width(); //window.innerWidth / 4 - 20;
@@ -300,24 +304,24 @@ function spectrum(stream) {
         // console.log("beatThreshold "+beatThreshold);
         setInterval(() => {
             // console.log("beatThreshold "+beatThreshold);
-            if (deviceOrientation == 0) {
+            if (window.deviceOrientation == 0) {
                 // canvasCtx.fillText("touch screen to adjust sensitivity", 40, 200);
-                canvas.height =
+                window.canvas.height =
                     window.innerHeight ||
                     document.documentElement.clientHeight ||
                     document.body.clientHeight;
 
-                graph_y = canvas.height - (canvas.height - player.height) / 3; // (canvas.height / 3) * 4; // * 3;
-                text_y = player.currentHeight();
+                graph_y = window.canvas.height - (window.canvas.height - window.player.height) / 3; // (canvas.height / 3) * 4; // * 3;
+                text_y = window.player.height;
             } else {
-                canvas.height = player.height; //window.playerH; //window.innerHeight / 4 - 20;
-                graph_y = canvas.height / 2; // * 3;
+                window.canvas.height = window.player.height; //window.playerH; //window.innerHeight / 4 - 20;
+                graph_y = window.canvas.height / 2; // * 3;
                 text_y = 0;
             }
-
+            
             var orientationChanged = false;
-            if (old_deviceOrientation != deviceOrientation) {
-                old_deviceOrientation = deviceOrientation;
+            if (old_deviceOrientation != window.deviceOrientation) {
+                old_deviceOrientation = window.deviceOrientation;
                 orientationChanged = true;
             }
             if (window.canvas_mousePressed == true) {
@@ -357,15 +361,37 @@ function spectrum(stream) {
             // canvasCtx.fillStyle = "#a0a0a0";
             // canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
 
-            canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+            canvasCtx.clearRect(0, 0, window.canvas.width, window.canvas.height);
 
-            //rects
+            //frame
+          var showFrame = false;
+          if (showFrame == true) {
             canvasCtx.lineWidth = 4;
-            canvasCtx.strokeStyle = "rgb(255, 255, 0)";
-            // // canvasCtx.strokeRect(0, 0, canvas.width, canvas.height);
-            //  canvasCtx.strokeRect(2, 2, canvas.width - 7, canvas.height/2 -4);
-            // canvasCtx.strokeRect(2, canvas.height/2+2, canvas.width - 7, canvas.height/2 - 4);
+            canvasCtx.strokeStyle = "rgb(0, 255, 0)";
+            canvasCtx.strokeStyle =
+              "rgb(" +
+              randomColorR +
+              ", " +
+              randomColorG +
+              ", " +
+              randomColorB +
+              ")";
 
+            // // canvasCtx.strokeRect(0, 0, canvas.width, canvas.height);
+            canvasCtx.strokeRect(
+              2,
+              2,
+              window.canvas.width - 7,
+              window.canvas.height / 2 - 4
+            );
+            canvasCtx.strokeRect(
+              2,
+              window.canvas.height / 2 + 2,
+              window.canvas.width - 7,
+              window.canvas.height / 2 - 4
+            );
+          }
+                    
             canvasCtx.lineWidth = 2;
             audioLevel = 0;
             var total = 0;
@@ -388,7 +414,7 @@ function spectrum(stream) {
                 } else {
                     mainAlpha = 1;
                 }
-                var bin_w = canvas.width / dataLength;
+                var bin_w = window.canvas.width / dataLength;
                 var temp_x = 0;
                 canvasCtx.fillStyle = "rgb(0,0,0," + 0.5 * mainAlpha + ")";
                 data.forEach((y, x) => {
@@ -397,8 +423,8 @@ function spectrum(stream) {
                     total += yy;
                     sum += yy * yy;
 
-                    y = canvas.height - ((y / 128) * canvas.height) / 4;
-                    var c = Math.floor((x * 255) / canvas.width);
+                    y = window.canvas.height - ((y / 128) * window.canvas.height) / 4;
+                    var c = Math.floor((x * 255) / window.canvas.width);
                     //          canvasCtx.fillStyle = "rgb(" + c + ",0," + (255 - x) + ")";
                     // canvasCtx.fillRect(temp_x, y, bin_w, canvas.height - y);
                     temp_x += bin_w;
@@ -460,7 +486,7 @@ function spectrum(stream) {
 
                 // console.log("levelHistory "+levelHistory.length + " [0] " +levelHistory[0].y);
 
-                var step_w = canvas.width / (levelHistory.length-1);
+                var step_w = window.canvas.width / (levelHistory.length-1);
                 temp_x = 0;
 
                 for (let i = 0; i < levelHistory.length; i++) {
@@ -484,7 +510,7 @@ function spectrum(stream) {
                 let mapped_cutOff = beatCutoff * graph_y;
                 // console.log("beatCutoff " + mapped_cutOff);
                 canvasCtx.moveTo(0, graph_y - mapped_cutOff);
-                canvasCtx.lineTo(canvas.width, graph_y - mapped_cutOff);
+                canvasCtx.lineTo(window.canvas.width, graph_y - mapped_cutOff);
                 // line(0, temp_cutOff, levelHistory.length, temp_cutOff);
                 canvasCtx.stroke();
 
@@ -498,7 +524,7 @@ function spectrum(stream) {
                 let mapped_beatThres = beatThreshold * graph_y;
                 // console.log("mapped_beatThres " + mapped_beatThres);
                 canvasCtx.moveTo(0, graph_y - mapped_beatThres);
-                canvasCtx.lineTo(canvas.width, graph_y - mapped_beatThres);
+                canvasCtx.lineTo(window.canvas.width, graph_y - mapped_beatThres);
                 canvasCtx.stroke();
 
                 if (window.deviceIsMobile == false) {
@@ -519,11 +545,29 @@ function spectrum(stream) {
                 // console.log((1000 * canvas.width) / audioCtx.sampleRate); is equal 2
 
                
-                if(window.firstLoadIsDone == false && window.videoLoadPercent){
-                    var barY = canvas.height/4*3;
-                    var barX = 10;
-                    var barH = 20;
-                    var barW = canvas.width-20;
+                if (
+                  window.firstLoadIsDone == false &&
+                  window.videoLoadPercent
+                ) {
+                   var barY = window.canvas.height/4*3;
+                  
+                  var screenHeight =
+                    window.innerHeight ||
+                    document.documentElement.clientHeight ||
+                    document.body.clientHeight;
+// console.log("screen "+ screenHeight +" canvas h "+window.canvas.height);
+                  if(screenHeight < window.canvas.height){
+                    barY = screenHeight - 40;
+                    // console.log("<");
+                    // barY = window.canvas.height /4*3;
+                  } else {
+                    // console.log(">=");
+                    barY = window.canvas.height - 40;
+                  }
+                  
+                  var barX = 10;
+                  var barH = 20;
+                  var barW = window.canvas.width-20;
                     canvasCtx.lineWidth = 2;
                     canvasCtx.strokeStyle = "rgb(255,255,255,1)";
                     canvasCtx.fillStyle = "rgb(255,255,255,1)";
@@ -548,7 +592,7 @@ function spectrum(stream) {
 }
 
 function setBeatThreshold(temp_y) {
-    var rect = canvas.getBoundingClientRect();
+    var rect = window.canvas.getBoundingClientRect();
     //          console.log("rect top "+rect.top + " left "+ rect.left);
     var mapped_y = temp_y - rect.top; //-graph_y;
     //          var temp_max = graph_y - rect.top;
@@ -623,9 +667,10 @@ function drawCanvasText(yOffset) {
     canvasCtx.fillText("Bambarajos (Kissing to the beat)", 40, yOffset + 60);
     canvasCtx.fillText("Rafael Lozano-Hemmer", 40, yOffset + 85);
 
-    canvasCtx.font = "20px Helvetica";
+    // canvasCtx.font = "20px Helvetica";
     // canvasCtx.fillText("touch screen to adjust sensitivity", 40, yOffset + 120);
-
+ // canvasCtx.font = "px Helvetica";
+ // canvasCtx.fillText("json_src " + json_src, 40, yOffset + 130);
     //   canvasCtx.fillText("beatThreshold " + beatThreshold, 40, yOffset + 130);
 //    var load_percent = window.receivedLength/window.contentLength;
 //    canvasCtx.fillText("receivedLength "+window.receivedLength, 40, yOffset + 150);
@@ -656,7 +701,7 @@ function detectBeat(level) {
 
     if (levelHistory.length > 100) levelHistory.shift();
 
-    if (level > beatCutoff && level > beatThreshold) {
+    if (level > beatCutoff && level > window.beatThreshold) {
         onBeat();
         beatCutoff = level * 1.2;
         framesSinceLastBeat = 0;
@@ -665,7 +710,7 @@ function detectBeat(level) {
             framesSinceLastBeat++;
         } else {
             beatCutoff *= beatDecayRate;
-            beatCutoff = Math.max(beatCutoff, beatThreshold);
+            beatCutoff = Math.max(beatCutoff, window.beatThreshold);
         }
     }
 

@@ -15,14 +15,16 @@ firebase deploy
     <link rel="stylesheet" type="text/css" href="style.css" />
       
           <!-- update the version number as needed -->
-    <script defer src="/__/firebase/7.14.3/firebase-app.js"></script>
+<!--    <script defer src="/__/firebase/7.14.3/firebase-app.js"></script>-->
     <!-- include only the Firebase features as you need -->
+<!--
     <script defer src="/__/firebase/7.14.3/firebase-auth.js"></script>
     <script defer src="/__/firebase/7.14.3/firebase-database.js"></script>
     <script defer src="/__/firebase/7.14.3/firebase-messaging.js"></script>
     <script defer src="/__/firebase/7.14.3/firebase-storage.js"></script>
+-->
     <!-- initialize the SDK after all desired features are loaded -->
-    <script defer src="/__/firebase/init.js"></script>
+<!--    <script defer src="/__/firebase/init.js"></script>-->
       
 
 <!--
@@ -37,29 +39,30 @@ firebase deploy
   </head>
 
   <body>
-    <video id="vid" controls preload="auto"> </video>
-
+<!--     when using normal js video i had to add autoplay and playsinline in to the html tag for it to work on ios -->
+    <video id="vid" autoplay playsinline> </video> 
+<!-- preload="auto"  -->
     <canvas id="audio_Canvas" body-scroll-lock-ignore> </canvas>
 
     <div id="shrinkIcon">
-<!--
+
       <img id="shrink"
         src="https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fshrink_white.png?v=1589292058629"
       />
--->
-         <img id="shrink"
+
+<!--          <img id="shrink"
         src="assets/shrink_white.png"
-      />
+      /> -->
     </div>
     <div id="expandIcon">
-<!--
+
       <img id="expand"
         src="https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fexpand_white.png?v=1589292062936"
       />
--->
-        <img id="expand"
+
+<!--         <img id="expand"
         src="assets/expand_white.png"
-      />
+      /> -->
 
     </div>
 
@@ -292,11 +295,11 @@ firebase deploy
 
 <!-- TODO: Add SDKs for Firebase products that you want to use
      https://firebase.google.com/docs/web/setup#available-libraries -->
-<script src="/__/firebase/7.14.3/firebase-analytics.js"></script>
+<!--<script src="/__/firebase/7.14.3/firebase-analytics.js"></script>-->
 
 <!-- Initialize Firebase -->
-<!--<script src="/__/firebase/init.js"></script>-->
-      
+
+<!--
           <script>
       document.addEventListener('DOMContentLoaded', function() {
         // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
@@ -309,16 +312,17 @@ firebase deploy
         //
         // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
 
-        try {
-          let app = firebase.app();
-          let features = ['auth', 'database', 'messaging', 'storage'].filter(feature => typeof app[feature] === 'function');
-          document.getElementById('load').innerHTML = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          document.getElementById('load').innerHTML = 'Error loading the Firebase SDK, check the console.';
-        }
+//        try {
+//          let app = firebase.app();
+//          let features = ['auth', 'database', 'messaging', 'storage'].filter(feature => typeof app[feature] === 'function');
+//          document.getElementById('load').innerHTML = `Firebase SDK loaded with ${features.join(', ')}`;
+//        } catch (e) {
+//          console.error(e);
+//          document.getElementById('load').innerHTML = 'Error loading the Firebase SDK, check the console.';
+//        }
       });
     </script>
+-->
       
     <script src="windowHandler.js"></script>
     <script src="helper.js"></script>

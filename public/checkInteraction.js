@@ -245,7 +245,7 @@ window.addEventListener(
     "orientationchange",
     function() {
         if (window.orientation == -90) {
-            deviceOrientation = -90;
+            window.deviceOrientation = -90;
             // setFullWindow(true, true);
             // toggleFullScreen();
             setFullScreen(true);
@@ -264,7 +264,7 @@ window.addEventListener(
                 "translateX(160px) translateY(160px) rotate(90deg)"; //for firefox
         }
         if (window.orientation == 90) {
-            deviceOrientation = 90;
+            window.deviceOrientation = 90;
             // toggleFullScreen();
             setFullScreen(true);
             // displayWindowSize();
@@ -283,7 +283,7 @@ window.addEventListener(
             // setToWindowSize();
         }
         if (window.orientation == 0) {
-            deviceOrientation = 0;
+            window.deviceOrientation = 0;
             // setFullWindow(false, false);
             setFullScreen(false);
             // jumpTo(20);
