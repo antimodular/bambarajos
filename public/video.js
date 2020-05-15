@@ -97,20 +97,24 @@ var loopDirection = 1;
 var playSpeed = 1; //0.5;
 
 
- var w = document.documentElement.clientWidth;
-    var h = document.documentElement.clientHeight;
+var w = document.documentElement.clientWidth;
+var h = document.documentElement.clientHeight;
 
-    player.width = w;
-    player.height = w * 4/5;
+player.width = w;
+player.height = w * 4/5;
 
+//https://stackoverflow.com/questions/14161516/html5-video-completely-hide-controls
+player.controls = false;
 
-    //    document.getElementById("myVideo").poster = "/images/w3schoolscomlogo.png";
-    player.poster = "assets/poster.png";
+//    document.getElementById("myVideo").poster = "/images/w3schoolscomlogo.png";
+player.poster = "assets/poster.png";
 
 
 var json_src;
 var vid_src;
 
+window.videoLoadPercent = 0;
+window.firstLoadIsDone = false;
 window.receivedLength = 0;
 window.contentLength = 0;
 
@@ -132,10 +136,10 @@ async function setUpNewVideo(downloadFirst){
 
         const reader = response.body.getReader();
         // Step 2: get total length
-         window.contentLength = +response.headers.get('Content-Length');
+        window.contentLength = +response.headers.get('Content-Length');
 
         // Step 3: read the data
-         window.receivedLength = 0; // received that many bytes at the moment
+        window.receivedLength = 0; // received that many bytes at the moment
         let chunks = []; // array of received binary chunks (comprises the body)
         while(true) {
             const {done, value} = await reader.read();
@@ -147,7 +151,11 @@ async function setUpNewVideo(downloadFirst){
             chunks.push(value);
             window.receivedLength += value.length;
 
+            window.videoLoadPercent = window.receivedLength/window.contentLength;
+            if(window.videoLoadPercent >= 1) window.firstLoadIsDone = true;
+            
             console.log(`Received ${window.receivedLength} of ${window.contentLength}`)
+             console.log("videoLoadPercent "+window.videoLoadPercent +" loadIsDOne "+window.firstLoadIsDone);
         }
 
         let myBlob = new Blob(chunks);
@@ -157,19 +165,18 @@ async function setUpNewVideo(downloadFirst){
     }
     console.log("URL.createObjectURL(myBlob) " + player.src);
 
-//    var w = document.documentElement.clientWidth;
-//    var h = document.documentElement.clientHeight;
-//
-//    player.width = w;
-//    player.height = w * 4/5;
+    //    var w = document.documentElement.clientWidth;
+    //    var h = document.documentElement.clientHeight;
+    //
+    //    player.width = w;
+    //    player.height = w * 4/5;
 
     //    document.getElementById("myVideo").poster = "/images/w3schoolscomlogo.png";
-//    player.poster = "assets/poster.png";
+    //    player.poster = "assets/poster.png";
     //  // update the tech's poster
     //  this.techCall('setPoster', src);
 
-    //https://stackoverflow.com/questions/14161516/html5-video-completely-hide-controls
-    player.controls = false;   
+
 
 
 

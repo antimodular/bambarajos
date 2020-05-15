@@ -518,8 +518,8 @@ function spectrum(stream) {
                 // }
                 // console.log((1000 * canvas.width) / audioCtx.sampleRate); is equal 2
 
-                var load_percent = window.receivedLength/window.contentLength;
-                if(load_percent < 1){
+               
+                if(window.firstLoadIsDone == false && window.videoLoadPercent){
                     var barY = canvas.height/4*3;
                     var barX = 10;
                     var barH = 20;
@@ -529,7 +529,7 @@ function spectrum(stream) {
                     canvasCtx.fillStyle = "rgb(255,255,255,1)";
                     canvasCtx.strokeRect(barX, barY, barW, barH);
 
-                    var load_width =  (barW-2) * load_percent;
+                    var load_width =  (barW-2) * window.videoLoadPercent;
                     canvasCtx.fillRect(barX+2, barY+2, load_width, barH-4);
 
                     canvasCtx.font = "13px Helvetica";
@@ -607,7 +607,7 @@ function drawCanvasText(yOffset) {
     //           210
     //         );
 
-    if (performance.now() < 10000) {
+    if (performance.now() < 10000 || (window.firstLoadIsDone == false && window.videoLoadPercent)) {
         slideAlpha = 1;
     } else {
         if (Date.now() - window.orientationMillis < 10000) {
@@ -627,10 +627,10 @@ function drawCanvasText(yOffset) {
     // canvasCtx.fillText("touch screen to adjust sensitivity", 40, yOffset + 120);
 
     //   canvasCtx.fillText("beatThreshold " + beatThreshold, 40, yOffset + 130);
-    var load_percent = window.receivedLength/window.contentLength;
-    canvasCtx.fillText("receivedLength "+window.receivedLength, 40, yOffset + 150);
-    canvasCtx.fillText("contentLength "+window.contentLength, 40, yOffset + 170);
-    canvasCtx.fillText("load_percent "+load_percent, 40, yOffset + 190);
+//    var load_percent = window.receivedLength/window.contentLength;
+//    canvasCtx.fillText("receivedLength "+window.receivedLength, 40, yOffset + 150);
+//    canvasCtx.fillText("contentLength "+window.contentLength, 40, yOffset + 170);
+//    canvasCtx.fillText("load_percent "+load_percent, 40, yOffset + 190);
     //   canvasCtx.fillText("setCounter "+setCounter, 40, yOffset + 170);
     // canvasCtx.fillText(
     //   "window.deviceIsMobile " + window.deviceIsMobile,
