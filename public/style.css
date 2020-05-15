@@ -138,6 +138,19 @@ https://jsfiddle.net/stephanschulz/3pnkh9t4/2/ */
   height: auto;
 }
 
+
+#updownIcon {
+ opacity: 1;
+}
+
+
+#updownIcon img {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+    width: 3%;
+  height: auto;
+}
 /* @media (max-width:629px) {
   img#optionalstuff {
     display: none;

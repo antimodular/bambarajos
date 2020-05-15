@@ -4,6 +4,18 @@
 // frameRate() is usually around 60 frames per second,
 // so 20 fps = 3 beats per second, meaning if the song is over 180 BPM,
 // we wont respond to every beat.
+
+//div = document.createElement("div");
+//div.style.position = "absolute";
+//div.style.left = "0px";
+//div.style.top = "0px";
+//div.style.width = "100px";
+//div.style.height = "100px";
+//div.style.background = "red";
+//div.style.color = "blue";
+//
+//document.body.appendChild(div);
+
 var beatHoldFrames = 10; //30;
 
 // what amplitude level can trigger a beat?
@@ -24,7 +36,7 @@ var old_audioLevel;
 var volMax = 0.001;
 var volNorm = 0;
 var volume;
-var vol_smoothing = 0.5;
+var vol_smoothing = 0.01; // small value == less smoothing
 let levelHistory = [];
 var millisStart;
 
@@ -318,7 +330,7 @@ function spectrum(stream) {
                 graph_y = window.canvas.height / 2; // * 3;
                 text_y = 0;
             }
-            
+
             var orientationChanged = false;
             if (old_deviceOrientation != window.deviceOrientation) {
                 old_deviceOrientation = window.deviceOrientation;
@@ -364,34 +376,34 @@ function spectrum(stream) {
             canvasCtx.clearRect(0, 0, window.canvas.width, window.canvas.height);
 
             //frame
-          var showFrame = false;
-          if (showFrame == true) {
-            canvasCtx.lineWidth = 4;
-            canvasCtx.strokeStyle = "rgb(0, 255, 0)";
-            canvasCtx.strokeStyle =
-              "rgb(" +
-              randomColorR +
-              ", " +
-              randomColorG +
-              ", " +
-              randomColorB +
-              ")";
+            var showFrame = false;
+            if (showFrame == true) {
+                canvasCtx.lineWidth = 4;
+                canvasCtx.strokeStyle = "rgb(0, 255, 0)";
+                canvasCtx.strokeStyle =
+                    "rgb(" +
+                    randomColorR +
+                    ", " +
+                    randomColorG +
+                    ", " +
+                    randomColorB +
+                    ")";
 
-            // // canvasCtx.strokeRect(0, 0, canvas.width, canvas.height);
-            canvasCtx.strokeRect(
-              2,
-              2,
-              window.canvas.width - 7,
-              window.canvas.height / 2 - 4
-            );
-            canvasCtx.strokeRect(
-              2,
-              window.canvas.height / 2 + 2,
-              window.canvas.width - 7,
-              window.canvas.height / 2 - 4
-            );
-          }
-                    
+                // // canvasCtx.strokeRect(0, 0, canvas.width, canvas.height);
+                canvasCtx.strokeRect(
+                    2,
+                    2,
+                    window.canvas.width - 7,
+                    window.canvas.height / 2 - 4
+                );
+                canvasCtx.strokeRect(
+                    2,
+                    window.canvas.height / 2 + 2,
+                    window.canvas.width - 7,
+                    window.canvas.height / 2 - 4
+                );
+            }
+
             canvasCtx.lineWidth = 2;
             audioLevel = 0;
             var total = 0;
@@ -446,22 +458,21 @@ function spectrum(stream) {
                 // var average = total/ data.length;
                 // ... then take the square root of the sum.
                 // sum *= 100;
-                var rms = Math.sqrt(sum / dataLength);
+                //                var rms = Math.sqrt(sum / dataLength);
                 // volume = Math.max(rms, volume); //*vol_smoothing);
                 // console.log("volume "+rms);
                 audioLevel = audioLevel / dataLength;
                 audioLevel *= 4; //scale level for better drawing
-                volMax = Math.max(audioLevel, volMax);
+                //                volMax = Math.max(audioLevel, volMax);
 
                 volNorm = Math.min(1, Math.max(0, audioLevel));
                 // volNorm = Math.constrain(audioLevel/volMax, 0, 1);
 
                 // audioLevel = audioLevel / 2;
 
-                vol_smoothing = 0.95; //0.1; //999999;
-                var average =
-                    vol_smoothing * old_audioLevel + (1 - vol_smoothing) * volNorm;
-
+                //                vol_smoothing = 0; //0.05; //0.1; //999999;
+                var average = vol_smoothing * old_audioLevel + (1 - vol_smoothing) * volNorm;
+                // var average = volNorm;
                 // average = Math.min(average,4);
                 // console.log("average "+average + " raw " + audioLevel + " old " + old_audioLevel);
                 detectBeat(average);
@@ -513,6 +524,7 @@ function spectrum(stream) {
                 canvasCtx.lineTo(window.canvas.width, graph_y - mapped_cutOff);
                 // line(0, temp_cutOff, levelHistory.length, temp_cutOff);
                 canvasCtx.stroke();
+             
 
                 //---draw beatThreshold line
                 canvasCtx.strokeStyle = "rgb(255,255,255," + 1 * mainAlpha + ")";
@@ -527,6 +539,8 @@ function spectrum(stream) {
                 canvasCtx.lineTo(window.canvas.width, graph_y - mapped_beatThres);
                 canvasCtx.stroke();
 
+                
+                
                 if (window.deviceIsMobile == false) {
                     //                    if (checkFullscreenElement() == false) {
                     if (window.isFullScreen == false) {
@@ -537,6 +551,12 @@ function spectrum(stream) {
                         document.getElementById("expandIcon").style.opacity = 0;
                     }
                 }
+                
+                //https://stackoverflow.com/questions/24050738/javascript-how-to-dynamically-move-div-by-clicking-and-dragging
+                   var temp_y = graph_y - mapped_beatThres;
+                 document.getElementById("updown").style.opacity = mainAlpha;
+                 document.getElementById("updown").style.top = temp_y - 22 + 'px';
+
                 // if(mainAlpha < 0.5){
                 //   document.getElementById("shrinkIcon").style.visibility = "hidden";
                 // } else{
@@ -544,30 +564,30 @@ function spectrum(stream) {
                 // }
                 // console.log((1000 * canvas.width) / audioCtx.sampleRate); is equal 2
 
-               
+
                 if (
-                  window.firstLoadIsDone == false &&
-                  window.videoLoadPercent
+                    window.firstLoadIsDone == false &&
+                    window.videoLoadPercent
                 ) {
-                   var barY = window.canvas.height/4*3;
-                  
-                  var screenHeight =
-                    window.innerHeight ||
-                    document.documentElement.clientHeight ||
-                    document.body.clientHeight;
-// console.log("screen "+ screenHeight +" canvas h "+window.canvas.height);
-                  if(screenHeight < window.canvas.height){
-                    barY = screenHeight - 40;
-                    // console.log("<");
-                    // barY = window.canvas.height /4*3;
-                  } else {
-                    // console.log(">=");
-                    barY = window.canvas.height - 40;
-                  }
-                  
-                  var barX = 10;
-                  var barH = 20;
-                  var barW = window.canvas.width-20;
+                    var barY = window.canvas.height/4*3;
+
+                    var screenHeight =
+                        window.innerHeight ||
+                        document.documentElement.clientHeight ||
+                        document.body.clientHeight;
+                    // console.log("screen "+ screenHeight +" canvas h "+window.canvas.height);
+                    if(screenHeight < window.canvas.height){
+                        barY = screenHeight - 40;
+                        // console.log("<");
+                        // barY = window.canvas.height /4*3;
+                    } else {
+                        // console.log(">=");
+                        barY = window.canvas.height - 40;
+                    }
+
+                    var barX = 10;
+                    var barH = 20;
+                    var barW = window.canvas.width-20;
                     canvasCtx.lineWidth = 2;
                     canvasCtx.strokeStyle = "rgb(255,255,255,1)";
                     canvasCtx.fillStyle = "rgb(255,255,255,1)";
@@ -669,13 +689,13 @@ function drawCanvasText(yOffset) {
 
     // canvasCtx.font = "20px Helvetica";
     // canvasCtx.fillText("touch screen to adjust sensitivity", 40, yOffset + 120);
- // canvasCtx.font = "px Helvetica";
- // canvasCtx.fillText("json_src " + json_src, 40, yOffset + 130);
+    // canvasCtx.font = "px Helvetica";
+    // canvasCtx.fillText("json_src " + json_src, 40, yOffset + 130);
     //   canvasCtx.fillText("beatThreshold " + beatThreshold, 40, yOffset + 130);
-//    var load_percent = window.receivedLength/window.contentLength;
-//    canvasCtx.fillText("receivedLength "+window.receivedLength, 40, yOffset + 150);
-//    canvasCtx.fillText("contentLength "+window.contentLength, 40, yOffset + 170);
-//    canvasCtx.fillText("load_percent "+load_percent, 40, yOffset + 190);
+    //    var load_percent = window.receivedLength/window.contentLength;
+    //    canvasCtx.fillText("receivedLength "+window.receivedLength, 40, yOffset + 150);
+    //    canvasCtx.fillText("contentLength "+window.contentLength, 40, yOffset + 170);
+    //    canvasCtx.fillText("load_percent "+load_percent, 40, yOffset + 190);
     //   canvasCtx.fillText("setCounter "+setCounter, 40, yOffset + 170);
     // canvasCtx.fillText(
     //   "window.deviceIsMobile " + window.deviceIsMobile,

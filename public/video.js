@@ -3,7 +3,7 @@
 //change buffer amounts
 //https://github.com/videojs/videojs-contrib-hls/issues/1302
 
-var version = "v27";
+var version = "v28";
 console.log("version" + version);
 
 //var player = videojs("vid", {});
@@ -33,24 +33,24 @@ window.player = document.getElementById("vid");
 
 // var json_src = "l-001-200_047.json";
 // var json_srcArray = {};
-var json_srcArray = [
-// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192",
-"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.json?v=1589302176190",
-"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.json?v=1589302180128",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_03.json?v=1589306913469",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_04.json?v=1589306918618",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_05.json?v=1589306926036",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.json?v=1589306932106"
-];
-var vid_srcArray = [
-// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.mp4?v=1589301371128",
-"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.mp4?v=1589302239633",
-"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.mp4?v=1589302248282",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_03.mp4?v=1589306972187",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_04.mp4?v=1589307007186",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_05.mp4?v=1589307020395",
- "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.mp4?v=1589307010407"
-];
+//var json_srcArray = [
+//// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192",
+//"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.json?v=1589302176190",
+//"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.json?v=1589302180128",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_03.json?v=1589306913469",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_04.json?v=1589306918618",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_05.json?v=1589306926036",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.json?v=1589306932106"
+//];
+//var vid_srcArray = [
+//// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.mp4?v=1589301371128",
+//"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.mp4?v=1589302239633",
+//"https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_02.mp4?v=1589302248282",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_03.mp4?v=1589306972187",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_04.mp4?v=1589307007186",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_05.mp4?v=1589307020395",
+// "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_06.mp4?v=1589307010407"
+//];
 
 // var json_srcArray = [
 //   "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_01.json?v=1589302176190"];
@@ -59,24 +59,24 @@ var vid_srcArray = [
 // var vid_srcArray = [
 //  "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2F2min.mp4?v=1589565201201"];
 
-// var json_srcArray = [
-//     //   "assets/group_00.json",
-//     "assets/group_01.json",
-//     "assets/group_02.json",
-//     "assets/group_03.json",
-//     "assets/group_04.json",
-//     "assets/group_05.json",
-//     "assets/group_06.json"
-// ];
-// var vid_srcArray = [
-//     //     "assets/group_00.mp4",
-//     "assets/group_01.mp4",
-//     "assets/group_02.mp4",
-//     "assets/group_03.mp4",
-//     "assets/group_04.mp4",
-//     "assets/group_05.mp4",
-//     "assets/group_06.mp4"
-// ];
+ var json_srcArray = [
+     //   "assets/group_00.json",
+     "assets/group_01.json",
+     "assets/group_02.json",
+     "assets/group_03.json",
+     "assets/group_04.json",
+     "assets/group_05.json",
+     "assets/group_06.json"
+ ];
+ var vid_srcArray = [
+     //     "assets/group_00.mp4",
+     "assets/group_01.mp4",
+     "assets/group_02.mp4",
+     "assets/group_03.mp4",
+     "assets/group_04.mp4",
+     "assets/group_05.mp4",
+     "assets/group_06.mp4"
+ ];
 
 var info_json = document.getElementById("json");
 
@@ -207,6 +207,7 @@ async function setUpNewVideo(downloadFirst) {
     // window.player.type = "blob";
     console.log("URL.createObjectURL(myBlob) " + window.player.src);
     window.player.play();
+//      setFullScreen(true);
     // 
   } else {
     window.player.src = vid_src;
