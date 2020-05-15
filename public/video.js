@@ -97,65 +97,24 @@ var loopDirection = 1;
 var playSpeed = 1; //0.5;
 
 
+ var w = document.documentElement.clientWidth;
+    var h = document.documentElement.clientHeight;
+
+    player.width = w;
+    player.height = w * 4/5;
+
+
+    //    document.getElementById("myVideo").poster = "/images/w3schoolscomlogo.png";
+    player.poster = "assets/poster.png";
+
+
 var json_src;
 var vid_src;
 
+window.receivedLength = 0;
+window.contentLength = 0;
 
-//(async () => {
-//    spectrum((audio.srcObject = await gUM({ audio: true })));
-//
-//})().catch(e => log(e));
-//
-//async function hello() {
-//    return greeting = await Promise.resolve("Hello");
-//};
-
-//maybe make this whole function async
-//https://github.com/javascript-tutorial/en.javascript.info/blob/master/5-network/03-fetch-progress/progress.view/index.html
-
-function getLoadProgress(response){
-
-    console.log("getLoadProgress() ");
-    const reader = response.body.getReader();
-    //
-    //    // Step 2: get total length
-    const contentLength = +response.headers.get('Content-Length');
-    //
-    //    // Step 3: read the data
-    let receivedLength = 0; // received that many bytes at the moment
-    let chunks = []; // array of received binary chunks (comprises the body)
-    while(true) {
-        const {done, value} = reader.read();
-
-        if (done) {
-            break;
-        }
-
-        chunks.push(value);
-        receivedLength += value.length;
-
-        console.log(`Received ${receivedLength} of ${contentLength}`)
-    }
-    //
-    //    // Step 4: concatenate chunks into single Uint8Array
-    let chunksAll = new Uint8Array(receivedLength); // (4.1)
-    let position = 0;
-    for(let chunk of chunks) {
-        chunksAll.set(chunk, position); // (4.2)
-        position += chunk.length;
-    }
-    //
-    //    // Step 5: decode into a string
-    let result = new TextDecoder("utf-8").decode(chunksAll);
-
-}
-
-function loadNewVideo(_src){
-
-    
-}
-
-async function setUpNewVideo(){
+async function setUpNewVideo(downloadFirst){
     console.log("setUpNewVideo()");
 
     var temp_r = Math.floor(Math.random() * json_srcArray.length);
@@ -165,115 +124,55 @@ async function setUpNewVideo(){
 
     loadJsonData(json_src);
 
-    //http://dinbror.dk/blog/how-to-preload-entire-html5-video-before-play-solved/
-    //    var req = new XMLHttpRequest();
-    //    req.open('GET', vid_src, true);
-    //    req.responseType = 'blob';
-    //
-    //    req.onload = function() {
-    //        // Onload is triggered even on 404
-    //        // so we need to check the status code
-    //        if (this.status === 200) {
-    //            var videoBlob = this.response;
-    //            var vid = URL.createObjectURL(videoBlob); // IE10+
-    //            console.log("Video is now downloaded "+ vid);
-    //            // and we can set it as source on the video element
-    //            player.src = vid;
-    //        }
-    //    }
-    //    req.onerror = function() {
-    //        // Error
-    //    }
-    //
-    //    req.send();
+    if(downloadFirst == true){
+        //http://dinbror.dk/blog/how-to-preload-entire-html5-video-before-play-solved/
+        //https://javascript.info/fetch-progress
+        // Step 1: start the fetch and obtain a reader
+        let response = await fetch(vid_src);
 
-    //(async () => {
-    //    spectrum((audio.srcObject = await gUM({ audio: true })));
-    //
-    //})().catch(e => log(e));
-//    loadNewVideo(vid_src);
-    
-//    console.log("loadNewVideo() " + _src);
-    //    (async () => { 
-    //    fetch(_src)
-    //        .then(response => {
-    //        if (!response.ok) {
-    //            throw new Error('Network response was not ok');
-    //        }
-    //      getLoadProgress(response);
-    //        return response.blob();
-    //    })
-    //        .then(myBlob => {
-    //        player.src = URL.createObjectURL(myBlob);
-    //        console.log("URL.createObjectURL(myBlob) " + player.src);
-    //
-    //    })
-    //        .catch(error => {
-    //        console.error('There has been a problem with your fetch operation:', error);
-    //    });
-    //    })().catch(e => log(e));
-    //    player.play();
+        const reader = response.body.getReader();
+        // Step 2: get total length
+         window.contentLength = +response.headers.get('Content-Length');
 
-    //     player.src = vid_src;
+        // Step 3: read the data
+         window.receivedLength = 0; // received that many bytes at the moment
+        let chunks = []; // array of received binary chunks (comprises the body)
+        while(true) {
+            const {done, value} = await reader.read();
 
-    //https://javascript.info/fetch-progress
-    // Step 1: start the fetch and obtain a reader
-    let response = await fetch(vid_src);
-   
-    const reader = response.body.getReader();
-    // Step 2: get total length
-    const contentLength = +response.headers.get('Content-Length');
+            if (done) {
+                break;
+            }
 
-    // Step 3: read the data
-    let receivedLength = 0; // received that many bytes at the moment
-    let chunks = []; // array of received binary chunks (comprises the body)
-    while(true) {
-        const {done, value} = await reader.read();
+            chunks.push(value);
+            window.receivedLength += value.length;
 
-        if (done) {
-            break;
+            console.log(`Received ${window.receivedLength} of ${window.contentLength}`)
         }
 
-        chunks.push(value);
-        receivedLength += value.length;
-
-        console.log(`Received ${receivedLength} of ${contentLength}`)
+        let myBlob = new Blob(chunks);
+        player.src = URL.createObjectURL(myBlob);
+    }else{
+        player.src = vid_src;
     }
-
-//    // Step 4: concatenate chunks into single Uint8Array
-//    let chunksAll = new Uint8Array(receivedLength); // (4.1)
-//    let position = 0;
-//    for(let chunk of chunks) {
-//        chunksAll.set(chunk, position); // (4.2)
-//        position += chunk.length;
-//    }
-//
-//    // Step 5: decode into a string
-//    let result = new TextDecoder("utf-8").decode(chunksAll);
-
-    let myBlob = new Blob(chunks);
-//     let response_clone = response.clone();
-//let myBlob = response.clone().blob();
-//le
-    player.src = URL.createObjectURL(myBlob);
     console.log("URL.createObjectURL(myBlob) " + player.src);
 
-    var w = document.documentElement.clientWidth;
-    var h = document.documentElement.clientHeight;
-
-    player.width = w;
-    player.height = w * 4/5;
+//    var w = document.documentElement.clientWidth;
+//    var h = document.documentElement.clientHeight;
+//
+//    player.width = w;
+//    player.height = w * 4/5;
 
     //    document.getElementById("myVideo").poster = "/images/w3schoolscomlogo.png";
-    player.poster = "assets/poster.png";
+//    player.poster = "assets/poster.png";
     //  // update the tech's poster
     //  this.techCall('setPoster', src);
 
     //https://stackoverflow.com/questions/14161516/html5-video-completely-hide-controls
     player.controls = false;   
 
-    
-    
+
+
     //    //    (async () => { 
     //    await fetch(vid_src)
     //        .then(response => {
@@ -361,8 +260,8 @@ async function setUpNewVideo(){
     */
 }
 
-console.log("hello");
-setUpNewVideo();
+//console.log("hello");
+//setUpNewVideo(true);
 // var json_src =
 // "https://cdn.glitch.com/91812b4c-a1b7-4816-958b-e44e496b0835%2Fgroup_00.json?v=1589301289192";
 // var vid_src =
@@ -608,7 +507,7 @@ function jumpTo(idx) {
                 }
                 //                console.log("fill array again ");
                 console.log("array is emoty. get new source ");
-                setUpNewVideo();
+                setUpNewVideo(true);
             }
             //      vidCounter = idx;
 

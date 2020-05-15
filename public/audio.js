@@ -464,14 +464,14 @@ function spectrum(stream) {
                 temp_x = 0;
 
                 for (let i = 0; i < levelHistory.length; i++) {
-                   
+
                     //          let y = graph_y - (levelHistory[i].y * graph_scaler);
                     // let y = mapRange(levelHistory[i].y, [0, 2], [graph_y, 0]);
                     // let x = i;
                     let y = levelHistory[i].y * graph_y;
                     canvasCtx.lineTo(temp_x, graph_y - y);
                     canvasCtx.moveTo(temp_x, graph_y - y);
-                     temp_x += step_w;
+                    temp_x += step_w;
                 }
                 canvasCtx.stroke();
 
@@ -502,7 +502,7 @@ function spectrum(stream) {
                 canvasCtx.stroke();
 
                 if (window.deviceIsMobile == false) {
-//                    if (checkFullscreenElement() == false) {
+                    //                    if (checkFullscreenElement() == false) {
                     if (window.isFullScreen == false) {
                         document.getElementById("expandIcon").style.opacity = mainAlpha;
                         document.getElementById("shrinkIcon").style.opacity = 0;
@@ -517,6 +517,30 @@ function spectrum(stream) {
                 //    document.getElementById("shrinkIcon").style.visibility = "visible";
                 // }
                 // console.log((1000 * canvas.width) / audioCtx.sampleRate); is equal 2
+
+                var load_percent = window.receivedLength/window.contentLength;
+                if(load_percent < 1){
+                    var barY = canvas.height/4*3;
+                    var barX = 10;
+                    var barH = 20;
+                    var barW = canvas.width-20;
+                    canvasCtx.lineWidth = 2;
+                    canvasCtx.strokeStyle = "rgb(255,255,255,1)";
+                    canvasCtx.fillStyle = "rgb(255,255,255,1)";
+                    canvasCtx.strokeRect(barX, barY, barW, barH);
+
+                    var load_width =  (barW-2) * load_percent;
+                    canvasCtx.fillRect(barX+2, barY+2, load_width, barH-4);
+
+                    canvasCtx.font = "13px Helvetica";
+                    canvasCtx.fillStyle = "rgb(0,0,0,1)";
+                    canvasCtx.fillText("loading ...", barX+5, barY + barH - 6);
+
+                }
+                //                window.receivedLength = 0;
+                //window.contentLength = 0;
+
+
                 var bogus = source; // avoid GC or the whole thing stops
             }
         }, 30); //(1000 * canvas.width) / audioCtx.sampleRate);
@@ -603,7 +627,10 @@ function drawCanvasText(yOffset) {
     // canvasCtx.fillText("touch screen to adjust sensitivity", 40, yOffset + 120);
 
     //   canvasCtx.fillText("beatThreshold " + beatThreshold, 40, yOffset + 130);
-    // canvasCtx.fillText("graph_y "+graph_y, 40, yOffset + 150);
+    var load_percent = window.receivedLength/window.contentLength;
+    canvasCtx.fillText("receivedLength "+window.receivedLength, 40, yOffset + 150);
+    canvasCtx.fillText("contentLength "+window.contentLength, 40, yOffset + 170);
+    canvasCtx.fillText("load_percent "+load_percent, 40, yOffset + 190);
     //   canvasCtx.fillText("setCounter "+setCounter, 40, yOffset + 170);
     // canvasCtx.fillText(
     //   "window.deviceIsMobile " + window.deviceIsMobile,
@@ -611,7 +638,7 @@ function drawCanvasText(yOffset) {
     //   yOffset + 170
     // );
     //    canvasCtx.fillText("isFullScreen " + checkFullscreenElement(), 40, yOffset + 170);
-//     canvasCtx.fillText("isFullScreen " + window.isFullScreen, 40, yOffset + 170);
+    //     canvasCtx.fillText("isFullScreen " + window.isFullScreen, 40, yOffset + 170);
     // canvasCtx.fillText("isTouching "+isTouching, 40, yOffset + 190);
 
     // if (deviceOrientation == 0) {

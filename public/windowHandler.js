@@ -12,7 +12,7 @@ window.onload = function(e) {
     window.orientationMillis = Date.now();
 
 //    loadJsonData(vid_src);
-setUpNewVideo();
+setUpNewVideo(true);
     hide("info");
     hide("audioInfo");
 hide("loadText");
