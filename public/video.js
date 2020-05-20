@@ -3,7 +3,7 @@
 //change buffer amounts
 //https://github.com/videojs/videojs-contrib-hls/issues/1302
 
-var version = "v28";
+var version = "v30";
 console.log("version" + version);
 
 //var player = videojs("vid", {});
@@ -179,7 +179,7 @@ async function setUpNewVideo(downloadFirst) {
       window.receivedLength += value.length;
 
       window.videoLoadPercent = window.receivedLength / window.contentLength;
-      if (window.videoLoadPercent >= 1) window.firstLoadIsDone = true;
+//      if (window.videoLoadPercent >= 1) window.firstLoadIsDone = true;
 
       // console.log(`Received ${window.receivedLength} of ${window.contentLength}`);
       // console.log(
@@ -783,7 +783,7 @@ window.player.onloadeddata = function(e) {
   info_json_name.innerHTML = json_src;
   update_info_height_width();
   update_info_duration();
-
+//window.firstLoadIsDone = true;
   window.player.play();
   jumpTo(-1);
 };
@@ -791,6 +791,7 @@ window.player.onloadeddata = function(e) {
 //player.on("resize", update_info_height_width);
 window.player.ondurationchange = function() {
   update_info_duration();
+    window.firstLoadIsDone = true;
 };
 
 window.player.onprogress = function() {

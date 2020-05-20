@@ -593,7 +593,7 @@ function spectrum(stream) {
                     canvasCtx.fillStyle = "rgb(255,255,255,1)";
                     canvasCtx.strokeRect(barX, barY, barW, barH);
 
-                    var load_width =  (barW-2) * window.videoLoadPercent;
+                    var load_width =  (barW-2) * (window.videoLoadPercent / 3.0);
                     canvasCtx.fillRect(barX+2, barY+2, load_width, barH-4);
 
                     canvasCtx.font = "13px Helvetica";
@@ -671,7 +671,7 @@ function drawCanvasText(yOffset) {
     //           210
     //         );
 
-    if (performance.now() < 10000 || (window.firstLoadIsDone == false && window.videoLoadPercent)) {
+    if (performance.now() < 10000 || (window.firstLoadIsDone == false && window.videoLoadPercent >= 1)) {
         slideAlpha = 1;
     } else {
         if (Date.now() - window.orientationMillis < 10000) {
@@ -684,7 +684,7 @@ function drawCanvasText(yOffset) {
     slideAlpha = ofClamp(slideAlpha, 0, 1);
     canvasCtx.font = "25px Helvetica";
     canvasCtx.fillStyle = "rgb(255,255,255," + slideAlpha + ")";
-    canvasCtx.fillText("Bambarajos (Kissing to the beat)", 40, yOffset + 60);
+    canvasCtx.fillText("on Make Out", 40, yOffset + 60);
     canvasCtx.fillText("Rafael Lozano-Hemmer", 40, yOffset + 85);
 
     // canvasCtx.font = "20px Helvetica";
